@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Turn invented/adapted rows into the training CSV and validate every completion.
+
+Input : JSONL/CSV exported from Adaptive Data (columns enhanced_prompt/enhanced_completion,
+        or prompt/completion).
+Output: data/train/train.csv with columns prompt,completion — prompt already includes the
+        system instructions so training and inference (infer.py) see the same text.
+
+  python3 scripts/build_sft.py data/raw/invented.jsonl --out data/train/train.csv
+Rows whose completion is not valid JSON, breaks the schema, or has amounts that don't add
+up are dropped and counted, so you can see how clean the generated data is.
+"""
+import argparse
+import csv
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from evaluate import parse_output, to_number  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+SCHEMA = json.loads((ROOT / "schema" / "claim_schema.json").read_text(encoding="utf-8"))
+REQUIRED = SCHEMA["required"]
+
+
+def read_rows(path):
+    p = Path(path)
+    if p.suffix == ".csv":
+        with open(p, encoding="utf-8", newline="") as fh:
+            return list(csv.DictReader(fh))
+    return [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+
+
+def pick(row, *names):
+    for n in names:
+        if row.get(n):
+            return row[n]
+    return None
+
+
+ENUMS = {
+    "document_type": SCHEMA["properties"]["document_type"]["enum"],
+    "language": SCHEMA["properties"]["language"]["enum"],
+}
+CATEGORIES = SCHEMA["properties"]["line_items"]["items"]["properties"]["category"]["enum"]
+DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+def clean(obj):
+    """Fix harmless formatting drift in generated labels instead of dropping the row."""
+    p = obj.get("patient")
+    if isinstance(p, dict) and isinstance(p.get("gender"), str):
+        g = p["gender"].strip().lower()
+        p["gender"] = {"m": "male", "f": "female"}.get(g, g)
+    for k in ("document_type", "language"):
+        if isinstance(obj.get(k), str):
+            obj[k] = obj[k].strip().lower()
+    for i in obj.get("line_items") or []:
+        if isinstance(i, dict):
+            if isinstance(i.get("category"), str):
+                i["category"] = i["category"].strip().lower()
+            if i.get("amount") is not None:
+                i["amount"] = to_number(i["amount"])
+    for k in ("total_amount", "discount", "net_payable"):
+        if obj.get(k) is not None:
+            obj[k] = to_number(obj[k])
+    return obj
+
+
+def doc_numbers(doc):
+    """Every number written in the document, commas removed (12,450.00 -> 12450.0)."""
+    text = doc.translate(DEVANAGARI_DIGITS)
+    nums = set()
+    for m in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
+        try:
+            nums.add(float(m.replace(",", "")))
+        except ValueError:
+            pass
+    return nums
+
+
+def squash(s):
+    return re.sub(r"[^0-9a-z]", "", str(s).lower())
+
+
+def ungrounded(obj, doc):
+    """Values in the label that the document never states: the model would learn to invent them."""
+    errs = []
+    nums = doc_numbers(doc)
+    amounts = [("total_amount", obj.get("total_amount")), ("discount", obj.get("discount")),
+               ("net_payable", obj.get("net_payable"))]
+    amounts += [("line_item", i.get("amount")) for i in obj.get("line_items") or [] if isinstance(i, dict)]
+    for name, v in amounts:
+        if v is not None and v != 0 and float(v) not in nums:
+            errs.append(f"ungrounded {name} {v}")
+    flat = squash(doc.translate(DEVANAGARI_DIGITS))
+    for k in ("policy_number", "claim_number"):
+        v = obj.get(k)
+        if v and squash(v) not in flat:
+            errs.append(f"ungrounded {k} {v}")
+    return errs
+
+
+def problems(obj, doc):
+    errs = []
+    missing = [k for k in REQUIRED if k not in obj]
+    if missing:
+        errs.append("missing keys " + ",".join(missing))
+    extra = [k for k in obj if k not in SCHEMA["properties"]]
+    if extra:
+        errs.append("extra keys " + ",".join(extra))
+    for k, allowed in ENUMS.items():
+        if obj.get(k) not in allowed:
+            errs.append(f"bad {k} {obj.get(k)}")
+    p = obj.get("patient") or {}
+    if p.get("gender") not in ("male", "female", "other", None):
+        errs.append(f"bad gender {p.get('gender')}")
+    items = obj.get("line_items") or []
+    if any(not isinstance(i, dict) or i.get("category") not in CATEGORIES for i in items):
+        errs.append("bad category")
+    errs += ungrounded(obj, doc)
+    total, disc, net = to_number(obj.get("total_amount")), to_number(obj.get("discount")), to_number(obj.get("net_payable"))
+    priced = [i for i in items if isinstance(i, dict) and i.get("amount") is not None]
+    if priced and len(priced) == len(items) and total is not None:
+        s = sum(to_number(i.get("amount")) or 0 for i in priced)
+        if abs(s - total) > max(2.0, 0.01 * total):
+            errs.append(f"line items sum {s} != total {total}")
+    if total is not None and disc is not None and net is not None and abs(total - disc - net) > 2:
+        errs.append("net_payable != total - discount")
+    return errs
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("inputs", nargs="+")
+    ap.add_argument("--out", default=str(ROOT / "data" / "train" / "train.csv"))
+    args = ap.parse_args()
+
+    system = (ROOT / "prompts" / "system_prompt.txt").read_text(encoding="utf-8")
+    kept, dropped = [], {}
+    for path in args.inputs:
+        for row in read_rows(path):
+            doc = pick(row, "enhanced_prompt", "prompt", "document")
+            comp = pick(row, "enhanced_completion", "completion", "gold")
+            obj = parse_output(comp) if comp is not None else None
+            if not doc or obj is None:
+                dropped["unparseable"] = dropped.get("unparseable", 0) + 1
+                continue
+            obj = clean(obj)
+            errs = problems(obj, doc)
+            if errs:
+                key = " ".join(errs[0].split(" ")[:2])
+                dropped[key] = dropped.get(key, 0) + 1
+                continue
+            kept.append({
+                "prompt": system + "\n\nDocument:\n" + doc.strip(),
+                "completion": json.dumps(obj, ensure_ascii=False),
+            })
+
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    with open(args.out, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["prompt", "completion"])
+        w.writeheader()
+        w.writerows(kept)
+    print(f"kept {len(kept)} rows -> {args.out}")
+    for k, v in sorted(dropped.items(), key=lambda kv: -kv[1]):
+        print(f"  dropped {v:>5}  {k}")
+    if len(kept) < 1000:
+        print("  ! AutoScientist needs >= 1,000 rows for most models (20,000 recommended)")
+
+
+if __name__ == "__main__":
+    main()

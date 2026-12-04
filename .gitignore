@@ -1,0 +1,7 @@
+models/
+results/*
+!results/.gitkeep
+data/raw/
+.env
+__pycache__/
+*.tgz

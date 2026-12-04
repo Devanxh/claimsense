@@ -1,0 +1,29 @@
+Paste this into Adaption "Invent a Dataset" (or pass as dataset_prompt to client.datasets.invent).
+Start with ~50 rows and estimate=True, inspect quality, then scale to 5,000+.
+
+---
+
+Create a supervised fine-tuning dataset for extracting structured data from Indian medical and health-insurance documents.
+
+Each row has:
+- prompt: the raw text of ONE realistic document, as it would look after OCR of a scanned page.
+- completion: a single JSON object with exactly these keys: document_type, language, patient{name, age, gender}, hospital{name, city}, policy_number, claim_number, admission_date, discharge_date, diagnoses[{description, icd10}], procedures[], line_items[{description, category, quantity, amount}], total_amount, discount, net_payable, currency.
+
+Document variety (spread evenly):
+- Types: hospital final bills, discharge summaries, cashless/reimbursement claim forms, pharmacy bills, lab reports.
+- Languages: ~50% English, ~25% Hinglish (English layout with Hindi words in Latin script), ~25% Hindi in Devanagari with English medical terms mixed in.
+- Hospitals: small nursing homes to large corporate hospitals across many Indian cities and states. All names, patients, policy and claim numbers must be fictional.
+- Conditions: common Indian inpatient cases (dengue, typhoid, malaria, pneumonia, diabetes complications, cataract, appendicectomy, C-section, angioplasty, fractures, kidney stones, COVID-like viral fever, gastroenteritis).
+- Formatting noise: OCR errors (0/O, 1/l swaps), broken table columns, merged lines, headers/footers, stamps like "PAID", handwritten-looking abbreviations (Dx, Rx, Inv, c/o, k/c/o), amounts written as "Rs. 12,450/-", "₹12450.00", "12,450", dates as 03/11/2026, 3-Nov-26, 03.11.2026, "3 नवंबर 2026".
+- About 30% of documents should be missing some fields (no policy number, no ICD codes, no discount) so the correct output is null.
+
+Completion rules:
+- null or [] for anything not stated in the document; never invent values.
+- Dates YYYY-MM-DD; amounts plain numbers in rupees.
+- Diagnosis descriptions and procedure names in English.
+- icd10 only when written or unambiguous.
+- procedures: only surgical or interventional procedures (e.g. appendicectomy, cataract surgery with IOL, PTCA, C-section). Tests, monitoring, IV fluids, medication and nursing are NOT procedures.
+- Amounts exactly as written in the document; null if a service has no price. Never compute or estimate an amount.
+- patient.gender is lowercase: male, female, other or null.
+- line item amounts must add up to total_amount when the document lists every priced item; net_payable = total_amount - discount when both are given.
+- category in {room, consultation, pharmacy, investigation, procedure, consumables, other}; document_type in {hospital_bill, discharge_summary, claim_form, pharmacy_bill, lab_report, other}; language in {en, hi, hinglish, mixed}.

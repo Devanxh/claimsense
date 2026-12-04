@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClaimSense medical document extraction",
+  "description": "Target output for one medical/insurance document. Every field is required; use null (or []) when the document does not state it. Never guess.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_type",
+    "language",
+    "patient",
+    "hospital",
+    "policy_number",
+    "claim_number",
+    "admission_date",
+    "discharge_date",
+    "diagnoses",
+    "procedures",
+    "line_items",
+    "total_amount",
+    "discount",
+    "net_payable",
+    "currency"
+  ],
+  "properties": {
+    "document_type": {
+      "enum": [
+        "hospital_bill",
+        "discharge_summary",
+        "claim_form",
+        "pharmacy_bill",
+        "lab_report",
+        "other"
+      ]
+    },
+    "language": {
+      "enum": [
+        "en",
+        "hi",
+        "hinglish",
+        "mixed"
+      ]
+    },
+    "patient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "age",
+        "gender"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "age": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "gender": {
+          "enum": [
+            "male",
+            "female",
+            "other",
+            null
+          ]
+        }
+      }
+    },
+    "hospital": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "city"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "policy_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "claim_number": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "admission_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 8601 YYYY-MM-DD"
+    },
+    "discharge_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 8601 YYYY-MM-DD"
+    },
+    "diagnoses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "icd10"
+        ],
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "In English, even if the source is Hindi"
+          },
+          "icd10": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Only if written in the document or unambiguous, e.g. E11.9"
+          }
+        }
+      }
+    },
+    "procedures": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Surgical or interventional procedure in English (e.g. Laparoscopic appendicectomy, PTCA with stent). NOT tests, monitoring, medication or routine care."
+      }
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "description",
+          "category",
+          "quantity",
+          "amount"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "room",
+              "consultation",
+              "pharmacy",
+              "investigation",
+              "procedure",
+              "consumables",
+              "other"
+            ]
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Line total in rupees exactly as written; null if the document lists the service without a price. Never compute it."
+          }
+        }
+      }
+    },
+    "total_amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "discount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "net_payable": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "enum": [
+        "INR",
+        null
+      ]
+    }
+  }
+}
