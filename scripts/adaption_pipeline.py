@@ -60,7 +60,8 @@ LANG_SPECS = {
           "or mixed. Diagnoses and procedures in the completion are always in English.",
     "hinglish": "every document in Hinglish: Hindi written in Latin script mixed with English "
                 "(e.g. 'Mareez ko 3 din se tez bukhar', 'dawai time pe lena', 'bill ka bhugtan ho gaya'). "
-                "Label language = hinglish.",
+                "Every document must contain at least 4 lines of Hinglish (history, notes, advice, remarks or "
+                "billing notes), not just an English bill. Label language = hinglish.",
 }
 
 

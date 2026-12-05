@@ -6,7 +6,7 @@ Start with ~50 rows and estimate=True, inspect quality, then scale to 5,000+.
 Create a supervised fine-tuning dataset for extracting structured data from Indian medical and health-insurance documents.
 
 Each row has:
-- prompt: the raw text of ONE realistic document, as it would look after OCR of a scanned page.
+- prompt: the raw text of ONE realistic document, as it would look after OCR of a scanned page. The prompt is ONLY the document itself: no greeting, introduction, explanation, summary or markers like "document starts".
 - completion: a single JSON object with exactly these keys: document_type, language, patient{name, age, gender}, hospital{name, city}, policy_number, claim_number, admission_date, discharge_date, diagnoses[{description, icd10}], procedures[], line_items[{description, category, quantity, amount}], total_amount, discount, net_payable, currency.
 
 Document variety (spread evenly):

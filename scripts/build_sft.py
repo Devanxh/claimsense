@@ -103,8 +103,16 @@ def ungrounded(obj, doc):
     return errs
 
 
+META = re.compile(r"(दस्तावेज़ शुरू|सहयोगियों|यह एक \S+ (बिल|सारांश|फॉर्म|रिपोर्ट)|this is an? |document (starts|begins)|here is|below is)", re.I)
+HINGLISH_WORDS = re.compile(r"\b(hai|hain|ka|ki|ke|ko|se|mein|nahi|din|dawai|mareez|bukhar|aur|kiya|gaya|diya|karein|lena|liye|bhi|sirf|abhi|dard|ilaj)\b", re.I)
+
+
 def problems(obj, doc):
     errs = []
+    if META.search(doc[:300]):
+        errs.append("meta preamble")
+    if obj.get("language") == "hinglish" and len(HINGLISH_WORDS.findall(doc)) < 3:
+        errs.append("not hinglish")
     missing = [k for k in REQUIRED if k not in obj]
     if missing:
         errs.append("missing keys " + ",".join(missing))
