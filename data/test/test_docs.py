@@ -12,6 +12,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DOCS = []
 
+# Labels the user has checked by hand (update as review progresses).
+REVIEWED = {"t01", "t02", "t03", "t04", "t05", "t06", "t07"}
+
 
 def add(id, lang, doc_type, document, *, name=None, age=None, gender=None, hosp=None, city=None,
         policy=None, claim=None, adm=None, dis=None, dx=(), proc=(), items=(),
@@ -673,9 +676,9 @@ def main():
     for d in DOCS:
         g = d["gold"]
         lines += [f"## {d['id']}: {g['language']} / {g['document_type']}", "", "```", d["document"], "```", "",
-                  "```json", json.dumps(g, ensure_ascii=False, indent=2), "```", "", "- [ ] label checked", ""]
+                  "```json", json.dumps(g, ensure_ascii=False, indent=2), "```", "", ("- [x] label checked" if d["id"] in REVIEWED else "- [ ] label checked"), ""]
     (HERE / "REVIEW.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"wrote {len(DOCS)} docs -> gold.jsonl, REVIEW.md")
+    print(f"wrote {len(DOCS)} docs -> gold.jsonl, REVIEW.md ({len(REVIEWED)} reviewed)")
 
 
 if __name__ == "__main__":

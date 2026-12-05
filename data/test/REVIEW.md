@@ -115,7 +115,7 @@ This is a computer generated bill.
 }
 ```
 
-- [ ] label checked
+- [x] label checked
 
 ## t02: en / discharge_summary
 
@@ -173,7 +173,7 @@ Advice:
 }
 ```
 
-- [ ] label checked
+- [x] label checked
 
 ## t03: en / pharmacy_bill
 
@@ -253,7 +253,7 @@ Goods once sold will not be taken back.
 }
 ```
 
-- [ ] label checked
+- [x] label checked
 
 ## t04: en / claim_form
 
@@ -351,7 +351,7 @@ Signature & seal of hospital authority: ____________
 }
 ```
 
-- [ ] label checked
+- [x] label checked
 
 ## t05: en / lab_report
 
@@ -406,7 +406,7 @@ Kindly correlate clinically.            -- End of Report --
 }
 ```
 
-- [ ] label checked
+- [x] label checked
 
 ## t06: en / hospital_bill
 
@@ -492,7 +492,7 @@ Rs. Eleven thousand nine hundred only
 }
 ```
 
-- [ ] label checked
+- [x] label checked
 
 ## t07: en / discharge_summary
 
@@ -546,7 +546,7 @@ Advice : Tab Iron + Calcium x 3 months. Suture removal on day 7.
 }
 ```
 
-- [ ] label checked
+- [x] label checked
 
 ## t08: en / hospital_bill
 
