@@ -109,7 +109,7 @@ add("t03", "en", "pharmacy_bill", """
 AROGYA MEDICAL STORES
 12B, Gariahat Road, Kolkata-700019     D.L. No. WB/KOL/20B-4411
 CASH MEMO                 No. 004417          Date 11/11/2026
-Patient: Debashis Roy                 Dr. S. Mitra
+Patient: Anirban Ghoshal                 Dr. S. Mitra
 Sl  Product                       Batch  Exp    Qty   MRP      Amount
 1   Tab Metformin 500mg           M2231  08/27  30    2.10      63.00
 2   Tab Glimepiride 1mg           GL098  04/28  30    4.50     135.00
@@ -121,7 +121,7 @@ Sl  Product                       Batch  Exp    Qty   MRP      Amount
                                                Net Amt      1858.50
 Rs. One Thousand Eight Hundred Fifty Eight and Paise Fifty Only
 Goods once sold will not be taken back.
-""", name="Debashis Roy", hosp="Arogya Medical Stores", city="Kolkata",
+""", name="Anirban Ghoshal", hosp="Arogya Medical Stores", city="Kolkata",
     items=[("Tab Metformin 500mg", "pharmacy", 30, 63), ("Tab Glimepiride 1mg", "pharmacy", 30, 135),
            ("Cap Pantoprazole 40mg", "pharmacy", 15, 123), ("Insulin Glargine 100IU/ml pen", "pharmacy", 1, 845),
            ("Glucometer strips (50)", "consumables", 1, 899)],
@@ -131,7 +131,7 @@ add("t04", "en", "claim_form", """
 SURAKSHA GENERAL INSURANCE CO. LTD.
 CLAIM FORM - PART B  (TO BE FILLED IN BY THE HOSPITAL)
 1. Name of Hospital : Deccan Ortho & Trauma Centre      City : Hyderabad
-2. Name of Patient  : Mohammed Irfan    Age : 34    Gender : Male
+2. Name of Patient  : Mohammed Zubair Qadri    Age : 34    Gender : Male
 3. Policy No.       : SGI-IND-77120934
    Claim/Intimation No. : INT/2026/0091127
 4. Date of Admission : 21/08/2026     Date of Discharge : 26/08/2026
@@ -148,7 +148,7 @@ CLAIM FORM - PART B  (TO BE FILLED IN BY THE HOSPITAL)
    f) Investigations (X-ray, CT) .......... 6,250
    Total amount claimed .................. 1,06,220
 Signature & seal of hospital authority: ____________
-""", name="Mohammed Irfan", age=34, gender="male", hosp="Deccan Ortho & Trauma Centre", city="Hyderabad",
+""", name="Mohammed Zubair Qadri", age=34, gender="male", hosp="Deccan Ortho & Trauma Centre", city="Hyderabad",
     policy="SGI-IND-77120934", claim="INT/2026/0091127", adm="2026-08-21", dis="2026-08-26",
     dx=[("Closed fracture of shaft of right femur following road traffic accident", "S72.3")],
     proc=["Closed reduction and internal fixation with intramedullary nailing, right femur"],
@@ -206,7 +206,7 @@ add("t07", "en", "discharge_summary", """
 SHEKHAWATI WOMEN & CHILD HOSPITAL
 Malviya Nagar, Jaipur
 DISCHARGE SUMMARY
-Patient : Mrs. Pooja Sharma  W/o Mr. Ankit Sharma     Age : 29    Sex : F
+Patient : Mrs. Ritika Pandey  W/o Mr. Saurabh Pandey     Age : 29    Sex : F
 IPD No. : 26/4410               Policy No. : ASH/26/5562019
 DOA : 17/07/2026                DOD : 21/07/2026
 Final Diagnosis : G2P1L1, term pregnancy with previous LSCS - delivered by
@@ -216,7 +216,7 @@ Procedure : Elective lower segment caesarean section under spinal
 Course : Post-op period uneventful. Sutures healthy.
 Advice : Tab Iron + Calcium x 3 months. Suture removal on day 7.
          Exclusive breastfeeding. Review in OPD after 1 week.
-""", name="Pooja Sharma", age=29, gender="female", hosp="Shekhawati Women & Child Hospital", city="Jaipur",
+""", name="Ritika Pandey", age=29, gender="female", hosp="Shekhawati Women & Child Hospital", city="Jaipur",
     policy="ASH/26/5562019", adm="2026-07-17", dis="2026-07-21",
     dx=[("Term pregnancy with previous caesarean section, delivered by elective repeat LSCS", "O82")],
     proc=["Elective lower segment caesarean section"])
@@ -225,7 +225,7 @@ add("t08", "en", "hospital_bill", """
 SABARMATI UROLOGY HOSPITAL PVT LTD
 Navrangpura, Ahmedabad
 FINAL BILL - PACKAGE
-Pt : Hiren Patel     42/M          Reg : 26-0991
+Pt : Hitesh Vaghela     42/M          Reg : 26-0991
 Adm : 03/03/2026     Dis : 05/03/2026
 Dx  : Right lower ureteric calculus 9mm (N20.1)
 Procedure : URSL with DJ stenting (RT)
@@ -236,7 +236,7 @@ Extra Medicines (outside package)                               1,865.00
 CT KUB (pre-op)                                                 3,500.00
 Gross Amount                                                   64,565.00
 Authorised Signatory
-""", name="Hiren Patel", age=42, gender="male", hosp="Sabarmati Urology Hospital Pvt Ltd", city="Ahmedabad",
+""", name="Hitesh Vaghela", age=42, gender="male", hosp="Sabarmati Urology Hospital Pvt Ltd", city="Ahmedabad",
     adm="2026-03-03", dis="2026-03-05",
     dx=[("Right lower ureteric calculus", "N20.1")],
     proc=["Ureteroscopic lithotripsy (URSL) with DJ stenting, right"],
@@ -249,7 +249,7 @@ HEALTHLINE TPA SERVICES PVT. LTD.
 REQUEST FOR CASHLESS HOSPITALISATION (PRE-AUTHORISATION)
 Insurer : Bharat Raksha Health Insurance
 Hospital : Yamuna Vihar Multispeciality Hospital, Delhi
-Patient Name : Neha Gupta            Age : 22      Sex : F
+Patient Name : Tanvi Mehrotra            Age : 22      Sex : F
 Policy No : BRH/FAM/2026/883104      Member ID : BRH-883104-03
 Date of admission : 29/11/2026
 Provisional diagnosis : Dengue fever (A90) with thrombocytopenia
@@ -261,7 +261,7 @@ Estimated cost of hospitalisation :
    Consultation ................................. 4,000
    Total estimated cost ......................... 30,500
 Treating doctor : Dr. V. Malhotra (MD)
-""", name="Neha Gupta", age=22, gender="female", hosp="Yamuna Vihar Multispeciality Hospital", city="Delhi",
+""", name="Tanvi Mehrotra", age=22, gender="female", hosp="Yamuna Vihar Multispeciality Hospital", city="Delhi",
     policy="BRH/FAM/2026/883104", adm="2026-11-29",
     dx=[("Dengue fever with thrombocytopenia", "A90")],
     items=[("Room rent", "room", 4, 12000), ("Medicines", "pharmacy", None, 8000),
@@ -272,7 +272,7 @@ add("t10", "en", "pharmacy_bill", """
 SRI VENKATESWARA PHARMACY
 T. Nagar, Chennai - 600017
 Bill No: SVP/9921                           Dt: 14.08.2026
-Name: R. Lakshmi        Age: 74             Rx: Dr. Balaji (Cardio)
+Name: V. Kanagavalli        Age: 74             Rx: Dr. Balaji (Cardio)
 Item                         Qty        Amount
 Tab Ecosprin 75               30        Rs 54.00
 Tab Atorva 20                 30        Rs 312.00
@@ -280,7 +280,7 @@ Tab Metoprolol XL 25          30        Rs 198.60
 Tab Clopidogrel 75            30        Rs 285.00
                          Total          Rs 849.60
 Get well soon
-""", name="R. Lakshmi", age=74, hosp="Sri Venkateswara Pharmacy", city="Chennai",
+""", name="V. Kanagavalli", age=74, hosp="Sri Venkateswara Pharmacy", city="Chennai",
     items=[("Tab Ecosprin 75", "pharmacy", 30, 54), ("Tab Atorva 20", "pharmacy", 30, 312),
            ("Tab Metoprolol XL 25", "pharmacy", 30, 198.6), ("Tab Clopidogrel 75", "pharmacy", 30, 285)],
     total=849.6)
@@ -288,7 +288,7 @@ Get well soon
 add("t11", "en", "discharge_summary", """
 PERIYAR MEDICAL MISSION HOSPITAL, KOCHI
 Department of Pulmonary Medicine - DISCHARGE SUMMARY
-Name : Thomas Varghese          Age/Sex : 79/M          IP No : PMM-26-11873
+Name : Jacob Puthenpurackal          Age/Sex : 79/M          IP No : PMM-26-11873
 Admitted on : 01 Nov 2026       Discharged on : 08 Nov 2026
 Diagnosis :
   1. Community acquired pneumonia, right lower lobe
@@ -299,15 +299,15 @@ Course in hospital : Admitted with fever, cough and breathlessness. CXR -
   Gradually improved, weaned to room air.
 Condition at discharge : Stable.
 Advice : Tab Amoxiclav 625 BD x 5 days, inhalers as before, review after 1 week.
-""", name="Thomas Varghese", age=79, gender="male", hosp="Periyar Medical Mission Hospital", city="Kochi",
+""", name="Jacob Puthenpurackal", age=79, gender="male", hosp="Periyar Medical Mission Hospital", city="Kochi",
     adm="2026-11-01", dis="2026-11-08",
     dx=[("Community acquired pneumonia, right lower lobe", None), ("Type 2 respiratory failure", None),
         ("Chronic obstructive pulmonary disease", None)])
 
 add("t12", "en", "hospital_bill", """
-LAKE CITY HOSPITAL
-Kolar Road, Bhopal              DAY CARE BILL        Bill No: LCH/DC/1458
-Patient : Ayesha Khan     Age : 8 yrs    Sex : F     Guardian : Imran Khan
+UPPER LAKE CHILDREN'S HOSPITAL
+Kolar Road, Bhopal              DAY CARE BILL        Bill No: ULC/DC/1458
+Patient : Zoya Siddiqui     Age : 8 yrs    Sex : F     Guardian : Arif Siddiqui
 Date of admission & discharge : 22-06-2026
 Dx : Acute gastroenteritis with mild dehydration
   IV fluids & cannulation ............. 1,200
@@ -318,7 +318,7 @@ Dx : Acute gastroenteritis with mild dehydration
   Discount (staff ward) ............... 190
   Net payable ......................... 3,000
 Received with thanks.
-""", name="Ayesha Khan", age=8, gender="female", hosp="Lake City Hospital", city="Bhopal",
+""", name="Zoya Siddiqui", age=8, gender="female", hosp="Upper Lake Children's Hospital", city="Bhopal",
     adm="2026-06-22", dis="2026-06-22",
     dx=[("Acute gastroenteritis with mild dehydration", None)],
     items=[("IV fluids & cannulation", "procedure", None, 1200), ("Emergency consultation", "consultation", None, 800),
@@ -539,7 +539,7 @@ add("t24", "hinglish", "hospital_bill", """
 GURU KIRPA HOSPITAL
 Model Town, Ludhiana
 Final Bill no. GKH-2214                         Date 28/10/2026
-Patient: Gurpreet Kaur, 41 saal, Female
+Patient: Harleen Kaur Sandhu, 41 saal, Female
 Bharti: 26/10/2026          Chutti: 28/10/2026
 Bimari: Acute gastroenteritis, dehydration ke saath
 Kharche ki details:
@@ -550,7 +550,7 @@ Kharche ki details:
   Kul rakam ............................ 9,150
 Note: Mareez ko 2 din se ulti aur dast the, ab haalat theek hai.
 Bill ka bhugtan cash mein ho gaya hai.
-""", name="Gurpreet Kaur", age=41, gender="female", hosp="Guru Kirpa Hospital", city="Ludhiana",
+""", name="Harleen Kaur Sandhu", age=41, gender="female", hosp="Guru Kirpa Hospital", city="Ludhiana",
     adm="2026-10-26", dis="2026-10-28",
     dx=[("Acute gastroenteritis with dehydration", None)],
     items=[("Kamra", "room", 2, 3600), ("Doctor fees", "consultation", None, 1500),
@@ -592,7 +592,7 @@ Note: Dawai khana khane ke baad lena hai. Ek mahine ka stock hai.
 add("t27", "hinglish", "claim_form", """
 SURAKSHA GENERAL INSURANCE - REIMBURSEMENT CLAIM FORM
 Hospital: Amrit Netralaya, Amritsar
-Patient: Balwinder Singh, umar 71, male
+Patient: Gurdial Singh Bajwa, umar 71, male
 Policy No: SGI/SR/2026/310045            Claim No: RMB-26-0094451
 Bharti / Operation date: 19/09/2026      Chutti: 19/09/2026 (day care)
 Bimari: Mature cataract, left eye        ICD: H25.9
@@ -605,7 +605,7 @@ Claim details:
   Total claim .......................... 42,400
 Ghoshna: Main ghoshna karta hoon ki upar di gayi jaankari sahi hai.
 Original bills saath mein lagaye hain.
-""", name="Balwinder Singh", age=71, gender="male", hosp="Amrit Netralaya", city="Amritsar",
+""", name="Gurdial Singh Bajwa", age=71, gender="male", hosp="Amrit Netralaya", city="Amritsar",
     policy="SGI/SR/2026/310045", claim="RMB-26-0094451", adm="2026-09-19", dis="2026-09-19",
     dx=[("Mature cataract, left eye", "H25.9")], proc=["Phacoemulsification with IOL, left eye"],
     items=[("Surgery package", "procedure", None, 28000), ("Lens (IOL)", "consumables", None, 12000),
@@ -613,7 +613,7 @@ Original bills saath mein lagaye hain.
     total=42400)
 
 add("t28", "hinglish", "lab_report", """
-LIFELINE DIAGNOSTICS
+PINNACLE DIAGNOSTICS
 Sector 18, Noida
 Patient: Shalini Arora          F / 35          Sample date: 12/11/2026
 THYROID PROFILE
@@ -622,7 +622,7 @@ THYROID PROFILE
 Remarks: Report ke hisaab se hypothyroidism ki sambhavna hai. Doctor se
 consult karein. Agla test 6 hafte baad karayein.
 Charges: Thyroid profile Rs 650 (paid online)
-""", name="Shalini Arora", age=35, gender="female", hosp="Lifeline Diagnostics", city="Noida",
+""", name="Shalini Arora", age=35, gender="female", hosp="Pinnacle Diagnostics", city="Noida",
     dx=[("Probable hypothyroidism", None)],
     items=[("Thyroid profile", "investigation", None, 650)], total=650)
 
