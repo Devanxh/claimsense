@@ -22,6 +22,7 @@ Completion rules:
 - Dates YYYY-MM-DD; amounts plain numbers in rupees.
 - Diagnosis descriptions and procedure names in English.
 - icd10 only when written or unambiguous.
+- Names (patient, hospital), cities and line-item descriptions exactly as written in the document, OCR errors corrected; if a name appears in both Devanagari and Latin script, use the Latin one.
 - procedures: only surgical or interventional procedures (e.g. appendicectomy, cataract surgery with IOL, PTCA, C-section). Tests, monitoring, IV fluids, medication and nursing are NOT procedures.
 - Amounts exactly as written in the document; null if a service has no price. Never compute or estimate an amount.
 - patient.gender is lowercase: male, female, other or null.

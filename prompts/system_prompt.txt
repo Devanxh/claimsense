@@ -8,6 +8,7 @@ Rules:
 - Dates as YYYY-MM-DD. Amounts as plain numbers in rupees (no ₹, commas or "Rs").
 - Diagnosis descriptions and procedure names in English, even if the source is Hindi.
 - icd10 only if written in the document or unambiguous from the diagnosis; otherwise null.
+- Names (patient, hospital), cities and line-item descriptions exactly as written in the document, OCR errors corrected; if a name appears in both Devanagari and Latin script, use the Latin one.
 - procedures: only surgical or interventional procedures (e.g. appendicectomy, cataract surgery with IOL, PTCA, C-section). Tests, monitoring, IV fluids, medication and nursing are NOT procedures.
 - Amounts exactly as written in the document; null if a service has no price. Never compute or estimate an amount.
 - patient.gender is lowercase: male, female, other or null.
