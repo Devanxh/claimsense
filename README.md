@@ -71,3 +71,13 @@ The headline result we want: *a 4B open model beats its base by a wide margin an
 ## Metrics
 
 `evaluate.py` reports micro F1 over every stated fact, scalar accuracy, JSON validity and **hallucination rate** (filled-in values the document never stated). Breakdowns by field, language and document type go straight into the model card.
+
+## Benchmark on Kaggle
+
+```bash
+kaggle/make_bundle.sh run1 run2        # -> dist/claimsense-bench.zip (test set, scorer, prompt, adapters)
+```
+1. kaggle.com → Datasets → New Dataset → upload `dist/claimsense-bench.zip`, name it `claimsense-bench`.
+2. kaggle.com → Code → New Notebook → File → Import Notebook → `kaggle/claimsense_benchmark.ipynb`.
+3. Add Input → your `claimsense-bench` dataset; Settings → Accelerator **GPU T4 x2**, Internet **on**; Run All.
+4. Copy the printed markdown table into `MODEL_CARD.md`; download `results.json` and `pred_*.jsonl` into `results/`.
