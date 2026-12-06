@@ -183,7 +183,7 @@ DENGUE NS1 ANTIGEN (ELISA) : POSITIVE
 Impression: Findings suggestive of dengue fever with thrombocytopenia.
 Kindly correlate clinically.            -- End of Report --
 """, name="Ananya Srivastava", age=27, gender="female", hosp="Avadh Diagnostics & Pathology", city="Lucknow",
-    dx=[("Dengue fever with thrombocytopenia", None)])
+    dx=[("Probable dengue fever with thrombocytopenia", None)])
 
 add("t06", "en", "hospital_bill", """
 SHlV SHAKTl NURSlNG H0ME
@@ -206,7 +206,7 @@ Rs. Eleven thousand nine hundred only
     adm="2026-10-09", dis="2026-10-13",
     dx=[("Enteric fever (typhoid)", None)],
     items=[("Bed charge", "room", 4, 4000), ("Doctor visit", "consultation", None, 2000),
-           ("Medicine", "pharmacy", None, 3650), ("Pathology (Widal, CBC, LFT)", "investigation", None, 1450),
+           ("Medicine (as per bill attached)", "pharmacy", None, 3650), ("Pathology (Widal, CBC, LFT)", "investigation", None, 1450),
            ("Nursing / Misc", "other", None, 800)],
     total=11900)
 

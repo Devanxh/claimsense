@@ -393,7 +393,7 @@ Kindly correlate clinically.            -- End of Report --
   "discharge_date": null,
   "diagnoses": [
     {
-      "description": "Dengue fever with thrombocytopenia",
+      "description": "Probable dengue fever with thrombocytopenia",
       "icd10": null
     }
   ],
@@ -467,7 +467,7 @@ Rs. Eleven thousand nine hundred only
       "amount": 2000
     },
     {
-      "description": "Medicine",
+      "description": "Medicine (as per bill attached)",
       "category": "pharmacy",
       "quantity": null,
       "amount": 3650
