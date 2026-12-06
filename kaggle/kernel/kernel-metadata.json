@@ -1,7 +1,7 @@
 {
   "id": "devanxhh/claimsense-benchmark",
   "title": "ClaimSense benchmark",
-  "code_file": "../claimsense_benchmark.ipynb",
+  "code_file": "claimsense_benchmark.ipynb",
   "language": "python",
   "kernel_type": "notebook",
   "is_private": true,
