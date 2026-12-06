@@ -2097,3 +2097,1990 @@ Fees: Rs 500 (cash)
 ```
 
 - [ ] label checked
+
+## t31: en / hospital_bill
+
+```
+DECCAN GYMKHANA CHILDREN'S CLINIC & NURSING HOME
+FC Road, Pune - 411004                        GSTIN 27AAJFD7781K1ZQ
+IN-PATIENT BILL                               Bill No: DGC/IP/26/1192
+Patient : Baby Arnav Kulkarni        Age : 1 yr 4 mths     Sex : M
+Policy No (family floater) : FMG-2026-778120
+DOA : 21/11/2026                     DOD : 24/11/2026
+Diagnosis : Acute bronchiolitis (J21.9)
+Room charges (3 days x 2,400)                    7,200.00
+Nebulisation (6 sessions)                          900.00
+Paediatrician visits (3)                         1,800.00
+Medicines                                        2,145.75
+Lab & X-ray (CBC, CRP, CXR)                      1,650.00
+Total                                           13,695.75
+Round off                                          (0.75)
+Net Payable                                     13,695.00
+```
+
+```json
+{
+  "document_type": "hospital_bill",
+  "language": "en",
+  "patient": {
+    "name": "Arnav Kulkarni",
+    "age": 1,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Deccan Gymkhana Children's Clinic & Nursing Home",
+    "city": "Pune"
+  },
+  "policy_number": "FMG-2026-778120",
+  "claim_number": null,
+  "admission_date": "2026-11-21",
+  "discharge_date": "2026-11-24",
+  "diagnoses": [
+    {
+      "description": "Acute bronchiolitis",
+      "icd10": "J21.9"
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "Room charges",
+      "category": "room",
+      "quantity": 3,
+      "amount": 7200
+    },
+    {
+      "description": "Nebulisation",
+      "category": "procedure",
+      "quantity": 6,
+      "amount": 900
+    },
+    {
+      "description": "Paediatrician visits",
+      "category": "consultation",
+      "quantity": 3,
+      "amount": 1800
+    },
+    {
+      "description": "Medicines",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 2145.75
+    },
+    {
+      "description": "Lab & X-ray (CBC, CRP, CXR)",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 1650
+    }
+  ],
+  "total_amount": 13695.75,
+  "discount": null,
+  "net_payable": 13695,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t32: en / discharge_summary
+
+```
+HOOGHLY KIDNEY CARE CENTRE
+Salt Lake, Kolkata
+DISCHARGE SUMMARY - NEPHROLOGY
+Name: Mrs. Sujata Bhattacharjee     Age/Sex: 57/F     IP No: HKC/26/0871
+Date of Admission: 05/08/2026       Date of Discharge: 11/08/2026
+Diagnosis:
+  1. Chronic kidney disease stage 5 (N18.5)
+  2. Hypertension (I10)
+Procedures:
+  - Insertion of right internal jugular temporary dialysis catheter (05/08)
+  - Creation of left radiocephalic AV fistula (09/08)
+Hospital course: 3 sessions of haemodialysis via IJ catheter. Fistula thrill
+  present at discharge.
+Advice: Maintenance haemodialysis twice weekly, fistula exercises, low salt diet.
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "en",
+  "patient": {
+    "name": "Sujata Bhattacharjee",
+    "age": 57,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "Hooghly Kidney Care Centre",
+    "city": "Kolkata"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-08-05",
+  "discharge_date": "2026-08-11",
+  "diagnoses": [
+    {
+      "description": "Chronic kidney disease stage 5",
+      "icd10": "N18.5"
+    },
+    {
+      "description": "Hypertension",
+      "icd10": "I10"
+    }
+  ],
+  "procedures": [
+    "Insertion of right internal jugular temporary dialysis catheter",
+    "Creation of left radiocephalic AV fistula"
+  ],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t33: en / claim_form
+
+```
+SURAKSHA GENERAL INSURANCE CO. LTD. - REIMBURSEMENT CLAIM (PART B)
+Hospital : Chamundi Ortho Hospital                 City : Mysuru
+Patient  : Revanasiddappa H.        Age : 66        Gender : Male
+Policy No : SGI/SNR/2026/118734     Claim No : RMB-26-0103388
+Admission : 02/06/2026              Discharge : 07/06/2026
+Diagnosis : Primary osteoarthritis, right knee      ICD-10 : M17.1
+Procedure : Right total knee replacement (TKR)
+Expenses claimed (Rs.)
+  Room & nursing ............................ 22,500
+  Surgeon & anaesthetist .................... 60,000
+  OT charges ................................ 18,000
+  Implant (knee prosthesis) ............... 1,15,000
+  Medicines ................................. 14,350
+  Physiotherapy ............................. 4,500
+  Investigations ............................ 7,650
+  Total claimed ........................... 2,42,000
+```
+
+```json
+{
+  "document_type": "claim_form",
+  "language": "en",
+  "patient": {
+    "name": "Revanasiddappa H.",
+    "age": 66,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Chamundi Ortho Hospital",
+    "city": "Mysuru"
+  },
+  "policy_number": "SGI/SNR/2026/118734",
+  "claim_number": "RMB-26-0103388",
+  "admission_date": "2026-06-02",
+  "discharge_date": "2026-06-07",
+  "diagnoses": [
+    {
+      "description": "Primary osteoarthritis, right knee",
+      "icd10": "M17.1"
+    }
+  ],
+  "procedures": [
+    "Right total knee replacement"
+  ],
+  "line_items": [
+    {
+      "description": "Room & nursing",
+      "category": "room",
+      "quantity": null,
+      "amount": 22500
+    },
+    {
+      "description": "Surgeon & anaesthetist",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 60000
+    },
+    {
+      "description": "OT charges",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 18000
+    },
+    {
+      "description": "Implant (knee prosthesis)",
+      "category": "consumables",
+      "quantity": null,
+      "amount": 115000
+    },
+    {
+      "description": "Medicines",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 14350
+    },
+    {
+      "description": "Physiotherapy",
+      "category": "other",
+      "quantity": null,
+      "amount": 4500
+    },
+    {
+      "description": "Investigations",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 7650
+    }
+  ],
+  "total_amount": 242000,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t34: en / pharmacy_bill
+
+```
+CHARMINAR HEALTH PHARMACY
+Mehdipatnam, Hyderabad                     DL No. TS/HYD/2024/55120
+TAX INVOICE   No. CHP-44781                Date: 26/11/2026
+Customer: Syeda Farheen
+Item                          Qty    Amount
+Tab Levothyroxine 50mcg       100    165.00
+Tab Calcium + D3               30    240.00
+Inj Methylcobalamin (5 amp)     1    410.00
+                     Gross Total     815.00
+                     Discount 5%      40.75
+                     Net Amount      774.25
+(CGST 2.5% 18.43 + SGST 2.5% 18.43 included)
+```
+
+```json
+{
+  "document_type": "pharmacy_bill",
+  "language": "en",
+  "patient": {
+    "name": "Syeda Farheen",
+    "age": null,
+    "gender": null
+  },
+  "hospital": {
+    "name": "Charminar Health Pharmacy",
+    "city": "Hyderabad"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "Tab Levothyroxine 50mcg",
+      "category": "pharmacy",
+      "quantity": 100,
+      "amount": 165
+    },
+    {
+      "description": "Tab Calcium + D3",
+      "category": "pharmacy",
+      "quantity": 30,
+      "amount": 240
+    },
+    {
+      "description": "Inj Methylcobalamin (5 amp)",
+      "category": "pharmacy",
+      "quantity": 1,
+      "amount": 410
+    }
+  ],
+  "total_amount": 815,
+  "discount": 40.75,
+  "net_payable": 774.25,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t35: en / lab_report
+
+```
+SUKHNA DIAGNOSTICS
+Sector 17, Chandigarh
+Name: Kanwaljeet Sidhu     Age: 58 Y   Sex: M     Date: 03/12/2026
+TEST                     RESULT     UNITS     REF. RANGE
+HbA1c                    8.9        %         < 5.7         HIGH
+Fasting blood sugar      186        mg/dL     70 - 100      HIGH
+Total cholesterol        232        mg/dL     < 200         HIGH
+LDL                      151        mg/dL     < 100         HIGH
+Impression: Poorly controlled diabetes mellitus with dyslipidaemia.
+Billing: HbA1c 550 + FBS 80 + Lipid profile 450 = Rs 1080
+```
+
+```json
+{
+  "document_type": "lab_report",
+  "language": "en",
+  "patient": {
+    "name": "Kanwaljeet Sidhu",
+    "age": 58,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Sukhna Diagnostics",
+    "city": "Chandigarh"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [
+    {
+      "description": "Poorly controlled diabetes mellitus",
+      "icd10": null
+    },
+    {
+      "description": "Dyslipidaemia",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "HbA1c",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 550
+    },
+    {
+      "description": "FBS",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 80
+    },
+    {
+      "description": "Lipid profile",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 450
+    }
+  ],
+  "total_amount": 1080,
+  "discount": null,
+  "net_payable": 1080,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t36: en / hospital_bill
+
+```
+SHALIMAR BAGH MULTISPECIALTY HOSPITAL, DELHI
+FINAL BILL                 Bill No: SBM/26/77412          Date: 19/11/2026
+Patient: Aditya Malhotra    Age: 31    Sex: Male
+DOA: 14/11/2026    DOD: 19/11/2026
+Diagnosis: Acute pancreatitis (K85.9)
+Room (single, 5 days) ........................ 25,000
+Consultation ................................. 6,000
+Medicines & IV fluids ........................ 14,600
+Investigations (CECT abdomen, amylase, lipase) 12,800
+Nursing ...................................... 3,000
+Gross total .................................. 61,400
+Discount ..................................... 1,400
+Net amount ................................... 60,000
+Advance paid ................................. 45,000
+Balance due at discharge ..................... 15,000
+```
+
+```json
+{
+  "document_type": "hospital_bill",
+  "language": "en",
+  "patient": {
+    "name": "Aditya Malhotra",
+    "age": 31,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Shalimar Bagh Multispecialty Hospital",
+    "city": "Delhi"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-11-14",
+  "discharge_date": "2026-11-19",
+  "diagnoses": [
+    {
+      "description": "Acute pancreatitis",
+      "icd10": "K85.9"
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "Room (single, 5 days)",
+      "category": "room",
+      "quantity": 5,
+      "amount": 25000
+    },
+    {
+      "description": "Consultation",
+      "category": "consultation",
+      "quantity": null,
+      "amount": 6000
+    },
+    {
+      "description": "Medicines & IV fluids",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 14600
+    },
+    {
+      "description": "Investigations (CECT abdomen, amylase, lipase)",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 12800
+    },
+    {
+      "description": "Nursing",
+      "category": "other",
+      "quantity": null,
+      "amount": 3000
+    }
+  ],
+  "total_amount": 61400,
+  "discount": 1400,
+  "net_payable": 60000,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t37: en / discharge_summary
+
+```
+MANDOVI DISTRICT HOSPITAL, PANAJI (GOA)
+DISCHARGE CARD                               Reg. No. MDH/26/9310
+Name: Savio Fernandes      Age: 44    Sex: M
+Date of admission: 27-08-2026     Date of discharge: 30-08-2026
+Diagnosis: Snake bite (viper) with local cellulitis and coagulopathy - T63.0
+Treatment: Anti-snake venom 10 vials, IV antibiotics, limb elevation.
+  20-min WBCT normalised on day 2.
+Condition on discharge: Stable, swelling reduced.
+Advice: Limb elevation, Tab Amoxiclav x 5 days, review in 3 days.
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "en",
+  "patient": {
+    "name": "Savio Fernandes",
+    "age": 44,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Mandovi District Hospital",
+    "city": "Panaji"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-08-27",
+  "discharge_date": "2026-08-30",
+  "diagnoses": [
+    {
+      "description": "Snake bite (viper) with local cellulitis and coagulopathy",
+      "icd10": "T63.0"
+    }
+  ],
+  "procedures": [],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t38: en / other
+
+```
+SWIFT AMBULANCE SERVICES
+Aminabad, Lucknow           24x7 Helpline 0522-400-1188
+MONEY RECEIPT               No. SAS/2611/442        Date: 09/11/2026
+Received from: Rajendra Pal (patient's son)
+Patient: Rajendra Pal Sr.
+Trip: Aminabad -> KGMU Trauma Centre
+Ambulance (ALS) 18 km ...................... 2,700
+Oxygen ..................................... 500
+Total ...................................... 3,200
+Payment: UPI
+```
+
+```json
+{
+  "document_type": "other",
+  "language": "en",
+  "patient": {
+    "name": "Rajendra Pal Sr.",
+    "age": null,
+    "gender": null
+  },
+  "hospital": {
+    "name": "Swift Ambulance Services",
+    "city": "Lucknow"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "Ambulance (ALS) 18 km",
+      "category": "other",
+      "quantity": null,
+      "amount": 2700
+    },
+    {
+      "description": "Oxygen",
+      "category": "consumables",
+      "quantity": null,
+      "amount": 500
+    }
+  ],
+  "total_amount": 3200,
+  "discount": null,
+  "net_payable": 3200,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t39: en / claim_form
+
+```
+BHARAT RAKSHA HEALTH INSURANCE - CASHLESS FINAL APPROVAL REQUEST
+Hospital: Kovai Maternity & Women's Hospital, Coimbatore
+Patient: Divya Ramasamy      Age: 27      Sex: Female
+Policy No: BRH/GRP/2026/009871          Claim No: CL-CBE-26-4410
+DOA: 09/10/2026        DOD: 11/10/2026
+Diagnosis: Term pregnancy, single live birth (O80)
+Procedure: Normal vaginal delivery with episiotomy
+Final bill break-up:
+   Delivery package ................ 30,000
+   Room upgrade .................... 3,000
+   Pharmacy ........................ 2,250
+   Baby care ....................... 1,800
+   Total ........................... 37,050
+```
+
+```json
+{
+  "document_type": "claim_form",
+  "language": "en",
+  "patient": {
+    "name": "Divya Ramasamy",
+    "age": 27,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "Kovai Maternity & Women's Hospital",
+    "city": "Coimbatore"
+  },
+  "policy_number": "BRH/GRP/2026/009871",
+  "claim_number": "CL-CBE-26-4410",
+  "admission_date": "2026-10-09",
+  "discharge_date": "2026-10-11",
+  "diagnoses": [
+    {
+      "description": "Term pregnancy, single live birth",
+      "icd10": "O80"
+    }
+  ],
+  "procedures": [
+    "Normal vaginal delivery with episiotomy"
+  ],
+  "line_items": [
+    {
+      "description": "Delivery package",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 30000
+    },
+    {
+      "description": "Room upgrade",
+      "category": "room",
+      "quantity": null,
+      "amount": 3000
+    },
+    {
+      "description": "Pharmacy",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 2250
+    },
+    {
+      "description": "Baby care",
+      "category": "other",
+      "quantity": null,
+      "amount": 1800
+    }
+  ],
+  "total_amount": 37050,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t40: en / discharge_summary
+
+```
+KALINGA NEURO & TRAUMA CENTRE, BHUBANESWAR
+DISCHARGE SUMMARY
+Patient: Pradeep Mohanty        36 / M        UHID: KNT-26-5512
+Admitted: 16 Oct 2026           Discharged: 22 Oct 2026
+Diagnosis:
+   1. Mild traumatic brain injury with right frontal contusion
+   2. Fracture of right clavicle (managed conservatively)
+History: Two-wheeler accident, brief LOC. GCS 14/15 on arrival.
+Course: Conservative management, serial CT stable. Arm sling for clavicle.
+Advice: No driving for 6 weeks, Tab Levetiracetam 500 BD, ortho review in 2 weeks.
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "en",
+  "patient": {
+    "name": "Pradeep Mohanty",
+    "age": 36,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Kalinga Neuro & Trauma Centre",
+    "city": "Bhubaneswar"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-10-16",
+  "discharge_date": "2026-10-22",
+  "diagnoses": [
+    {
+      "description": "Mild traumatic brain injury with right frontal contusion",
+      "icd10": null
+    },
+    {
+      "description": "Fracture of right clavicle",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t41: hi / hospital_bill
+
+```
+अवध जीवन चिकित्सालय
+गोमती नगर, लखनऊ
+अंतिम बिल                       बिल सं.: AJC/26/3318
+रोगी: श्रीमती शकुंतला देवी        आयु: 72 वर्ष        लिंग: महिला
+भर्ती: 01/10/2026               छुट्टी: 06/10/2026
+निदान: निमोनिया (Pneumonia)
+विवरण                                    राशि (₹)
+कमरा किराया (5 दिन)                          7,500
+डॉक्टर विज़िट                                 3,000
+दवाइयाँ व इंजेक्शन                            8,240
+एक्स-रे व खून की जाँच                         2,160
+ऑक्सीजन                                      1,500
+कुल                                         22,400
+छूट                                             400
+देय राशि                                    22,000
+```
+
+```json
+{
+  "document_type": "hospital_bill",
+  "language": "hi",
+  "patient": {
+    "name": "शकुंतला देवी",
+    "age": 72,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "अवध जीवन चिकित्सालय",
+    "city": "लखनऊ"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-10-01",
+  "discharge_date": "2026-10-06",
+  "diagnoses": [
+    {
+      "description": "Pneumonia",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "कमरा किराया",
+      "category": "room",
+      "quantity": 5,
+      "amount": 7500
+    },
+    {
+      "description": "डॉक्टर विज़िट",
+      "category": "consultation",
+      "quantity": null,
+      "amount": 3000
+    },
+    {
+      "description": "दवाइयाँ व इंजेक्शन",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 8240
+    },
+    {
+      "description": "एक्स-रे व खून की जाँच",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 2160
+    },
+    {
+      "description": "ऑक्सीजन",
+      "category": "consumables",
+      "quantity": null,
+      "amount": 1500
+    }
+  ],
+  "total_amount": 22400,
+  "discount": 400,
+  "net_payable": 22000,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t42: hi / discharge_summary
+
+```
+भोज बाल चिकित्सालय, भोपाल
+डिस्चार्ज सारांश
+बच्चे का नाम: आरव ठाकुर        उम्र: 9 वर्ष        लिंग: पुरुष
+भर्ती: 12 अक्टूबर 2026            छुट्टी: 17 अक्टूबर 2026
+निदान: हेपेटाइटिस ए (पीलिया)
+विवरण: बच्चे को 5 दिन से बुखार, उल्टी और आँखें पीली थीं। बिलीरुबिन 6.8, SGPT 912।
+IV fluids और सहायक उपचार दिया गया। भूख में सुधार।
+सलाह: उबला पानी पिएँ, तला-भुना न खाएँ, 1 हफ्ते बाद LFT दोबारा कराएँ।
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "hi",
+  "patient": {
+    "name": "आरव ठाकुर",
+    "age": 9,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "भोज बाल चिकित्सालय",
+    "city": "भोपाल"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-10-12",
+  "discharge_date": "2026-10-17",
+  "diagnoses": [
+    {
+      "description": "Hepatitis A (jaundice)",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t43: hi / pharmacy_bill
+
+```
+श्री श्याम मेडिकल स्टोर
+चाँदपोल बाज़ार, जयपुर
+बिल सं. 2231                          दिनांक: 19/11/2026
+रोगी: कमला मीणा
+दवा                              मात्रा       राशि
+अमॉक्सिसिलिन 500 कैप्सूल            15        105.00
+पैंटोप्राज़ोल 40 गोली                 15         97.50
+खाँसी की सिरप 100ml                  1        115.00
+                               कुल          317.50
+                               छूट           17.50
+                               देय          300.00
+```
+
+```json
+{
+  "document_type": "pharmacy_bill",
+  "language": "hi",
+  "patient": {
+    "name": "कमला मीणा",
+    "age": null,
+    "gender": null
+  },
+  "hospital": {
+    "name": "श्री श्याम मेडिकल स्टोर",
+    "city": "जयपुर"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "अमॉक्सिसिलिन 500 कैप्सूल",
+      "category": "pharmacy",
+      "quantity": 15,
+      "amount": 105
+    },
+    {
+      "description": "पैंटोप्राज़ोल 40 गोली",
+      "category": "pharmacy",
+      "quantity": 15,
+      "amount": 97.5
+    },
+    {
+      "description": "खाँसी की सिरप 100ml",
+      "category": "pharmacy",
+      "quantity": 1,
+      "amount": 115
+    }
+  ],
+  "total_amount": 317.5,
+  "discount": 17.5,
+  "net_payable": 300,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t44: hi / claim_form
+
+```
+भारत रक्षा हेल्थ इंश्योरेंस – दावा प्रपत्र (भाग ख)
+अस्पताल: पाटलिपुत्र सर्जिकल हॉस्पिटल              शहर: पटना
+रोगी: विनोद सिंह          आयु: 45          लिंग: पुरुष
+पॉलिसी संख्या: BRH/IND/2026/662091         दावा संख्या: CLM-PAT-261190
+भर्ती: 03.09.2026          डिस्चार्ज: 05.09.2026
+निदान: दाएँ तरफ़ का इंग्वाइनल हर्निया          ICD-10: K40.9
+प्रक्रिया: लेप्रोस्कोपिक हर्निया रिपेयर (TEP) मेश के साथ
+दावे का विवरण (₹):
+   कमरा ............................ 6,000
+   सर्जन शुल्क ....................... 30,000
+   ओटी .............................. 10,000
+   मेश .............................. 8,500
+   दवाइयाँ ............................ 4,200
+   जाँच .............................. 2,300
+   कुल दावा ......................... 61,000
+```
+
+```json
+{
+  "document_type": "claim_form",
+  "language": "hi",
+  "patient": {
+    "name": "विनोद सिंह",
+    "age": 45,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "पाटलिपुत्र सर्जिकल हॉस्पिटल",
+    "city": "पटना"
+  },
+  "policy_number": "BRH/IND/2026/662091",
+  "claim_number": "CLM-PAT-261190",
+  "admission_date": "2026-09-03",
+  "discharge_date": "2026-09-05",
+  "diagnoses": [
+    {
+      "description": "Right inguinal hernia",
+      "icd10": "K40.9"
+    }
+  ],
+  "procedures": [
+    "Laparoscopic inguinal hernia repair (TEP) with mesh"
+  ],
+  "line_items": [
+    {
+      "description": "कमरा",
+      "category": "room",
+      "quantity": null,
+      "amount": 6000
+    },
+    {
+      "description": "सर्जन शुल्क",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 30000
+    },
+    {
+      "description": "ओटी",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 10000
+    },
+    {
+      "description": "मेश",
+      "category": "consumables",
+      "quantity": null,
+      "amount": 8500
+    },
+    {
+      "description": "दवाइयाँ",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 4200
+    },
+    {
+      "description": "जाँच",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 2300
+    }
+  ],
+  "total_amount": 61000,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t45: hi / lab_report
+
+```
+काशी पैथ लैब, वाराणसी
+रोगी: श्रीमती गीता पाण्डेय       उम्र: 49 वर्ष       लिंग: महिला
+दिनांक: 07/11/2026
+जाँच                       परिणाम          सामान्य सीमा
+यूरिया                       78 mg/dL        15 - 40
+क्रिएटिनिन                   2.4 mg/dL       0.6 - 1.2
+पेशाब में पस सेल्स            25-30 /hpf      0 - 5
+राय: मूत्र मार्ग संक्रमण (UTI) तथा गुर्दे की कार्यक्षमता में कमी। डॉक्टर से परामर्श लें।
+शुल्क: KFT ₹600, Urine R/M ₹150, Urine culture ₹700, कुल ₹1450
+```
+
+```json
+{
+  "document_type": "lab_report",
+  "language": "hi",
+  "patient": {
+    "name": "गीता पाण्डेय",
+    "age": 49,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "काशी पैथ लैब",
+    "city": "वाराणसी"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [
+    {
+      "description": "Urinary tract infection",
+      "icd10": null
+    },
+    {
+      "description": "Impaired kidney function",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "KFT",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 600
+    },
+    {
+      "description": "Urine R/M",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 150
+    },
+    {
+      "description": "Urine culture",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 700
+    }
+  ],
+  "total_amount": 1450,
+  "discount": null,
+  "net_payable": 1450,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t46: hi / discharge_summary
+
+```
+नर्मदा केयर हॉस्पिटल, जबलपुर
+डिस्चार्ज सारांश
+नाम: कु. रश्मि पटेल         उम्र: 19 वर्ष         लिंग: स्त्री
+पॉलिसी नं.: NRM/26/4471028
+भर्ती: 22-09-2026            छुट्टी: 27-09-2026
+निदान: डेंगू हेमरेजिक बुखार
+उपचार: IV fluids, 2 यूनिट प्लेटलेट चढ़ाई गई। प्लेटलेट 18,000 से बढ़कर 1,05,000।
+सलाह: खूब पानी पिएँ, 3 दिन बाद CBC कराएँ, खून आने पर तुरंत आएँ।
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "hi",
+  "patient": {
+    "name": "रश्मि पटेल",
+    "age": 19,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "नर्मदा केयर हॉस्पिटल",
+    "city": "जबलपुर"
+  },
+  "policy_number": "NRM/26/4471028",
+  "claim_number": null,
+  "admission_date": "2026-09-22",
+  "discharge_date": "2026-09-27",
+  "diagnoses": [
+    {
+      "description": "Dengue haemorrhagic fever",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t47: hi / hospital_bill
+
+```
+संगम नेत्र चिकित्सालय, प्रयागराज
+डे-केयर बिल                    बिल सं.: SNC/26/905
+रोगी: रामआसरे यादव           आयु: 69          लिंग: पुरुष
+भर्ती व छुट्टी: 14/08/2026
+निदान: मोतियाबिंद (बाईं आँख)
+ऑपरेशन: फेको सर्जरी, लेंस (IOL) सहित – बाईं आँख
+ऑपरेशन पैकेज                     18,000
+लेंस (IOL)                         9,500
+दवाइयाँ                              850
+कुल                              28,350
+```
+
+```json
+{
+  "document_type": "hospital_bill",
+  "language": "hi",
+  "patient": {
+    "name": "रामआसरे यादव",
+    "age": 69,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "संगम नेत्र चिकित्सालय",
+    "city": "प्रयागराज"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-08-14",
+  "discharge_date": "2026-08-14",
+  "diagnoses": [
+    {
+      "description": "Cataract, left eye",
+      "icd10": null
+    }
+  ],
+  "procedures": [
+    "Phacoemulsification with IOL, left eye"
+  ],
+  "line_items": [
+    {
+      "description": "ऑपरेशन पैकेज",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 18000
+    },
+    {
+      "description": "लेंस (IOL)",
+      "category": "consumables",
+      "quantity": null,
+      "amount": 9500
+    },
+    {
+      "description": "दवाइयाँ",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 850
+    }
+  ],
+  "total_amount": 28350,
+  "discount": null,
+  "net_payable": 28350,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t48: hi / other
+
+```
+डॉ. सुधा अग्रवाल क्लिनिक
+होली गेट, मथुरा
+ओपीडी पर्ची                           दिनांक: 28/11/2026
+रोगी: राधा शर्मा          उम्र: 33          लिंग: महिला
+शिकायत: 1 हफ्ते से पेट में जलन और खट्टी डकार
+निदान: एसिडिटी (Gastritis)
+दवा: Tab Pantoprazole 40 सुबह खाली पेट x 14 दिन
+सलाह: मिर्च-मसाला कम, समय पर भोजन।
+फीस: ₹400 प्राप्त
+```
+
+```json
+{
+  "document_type": "other",
+  "language": "hi",
+  "patient": {
+    "name": "राधा शर्मा",
+    "age": 33,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "डॉ. सुधा अग्रवाल क्लिनिक",
+    "city": "मथुरा"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [
+    {
+      "description": "Gastritis",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "फीस",
+      "category": "consultation",
+      "quantity": null,
+      "amount": 400
+    }
+  ],
+  "total_amount": 400,
+  "discount": null,
+  "net_payable": 400,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t49: hi / discharge_summary
+
+```
+महानदी अस्पताल, रायपुर
+डिस्चार्ज सारांश
+नाम: सुरेश नेताम          उम्र: ४१ वर्ष          लिंग: पुरुष
+भर्ती: १०/११/२०२६           छुट्टी: १४/११/२०२६
+निदान: फाल्सीपेरम मलेरिया
+उपचार: Inj. Artesunate ३ दिन, फिर ACT गोलियाँ। बुखार तीसरे दिन उतरा।
+सलाह: दवा का कोर्स पूरा करें, मच्छरदानी का प्रयोग करें।
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "hi",
+  "patient": {
+    "name": "सुरेश नेताम",
+    "age": 41,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "महानदी अस्पताल",
+    "city": "रायपुर"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-11-10",
+  "discharge_date": "2026-11-14",
+  "diagnoses": [
+    {
+      "description": "Falciparum malaria",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t50: hi / hospital_bill
+
+```
+हिमालय सेवा क्लिनिक, ऋषिकेश
+बिल
+रोगी: मोहन बिष्ट          आयु: ५४          लिंग: पुरुष
+भर्ती: २०/१०/२०२६          छुट्टी: २२/१०/२०२६
+निदान: तीव्र दस्त (Acute diarrhoea)
+बेड चार्ज (२ दिन)                     १,६००
+डॉक्टर फीस                             ८००
+ड्रिप व दवाइयाँ                       २,३५०
+कुल                                  ४,७५०
+```
+
+```json
+{
+  "document_type": "hospital_bill",
+  "language": "hi",
+  "patient": {
+    "name": "मोहन बिष्ट",
+    "age": 54,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "हिमालय सेवा क्लिनिक",
+    "city": "ऋषिकेश"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-10-20",
+  "discharge_date": "2026-10-22",
+  "diagnoses": [
+    {
+      "description": "Acute diarrhoea",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "बेड चार्ज",
+      "category": "room",
+      "quantity": 2,
+      "amount": 1600
+    },
+    {
+      "description": "डॉक्टर फीस",
+      "category": "consultation",
+      "quantity": null,
+      "amount": 800
+    },
+    {
+      "description": "ड्रिप व दवाइयाँ",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 2350
+    }
+  ],
+  "total_amount": 4750,
+  "discount": null,
+  "net_payable": 4750,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t51: hinglish / hospital_bill
+
+```
+AHILYA CHEST HOSPITAL, INDORE
+Final Bill no. ACH-6620
+Patient: Nitin Joshi     29 / M
+Bharti: 02/12/2026       Chutti: 04/12/2026
+Bimari: Acute exacerbation of bronchial asthma
+  Room (2 din) ........................ 3,000
+  Nebulization ........................ 1,200
+  Doctor visit ........................ 1,600
+  Dawaiyan ............................ 2,700
+  Total ............................... 8,500
+Note: Mareez ko raat mein saans phoolne ki shikayat thi. Inhaler roz time pe lena hai,
+dhool aur dhuen se bachna hai.
+```
+
+```json
+{
+  "document_type": "hospital_bill",
+  "language": "hinglish",
+  "patient": {
+    "name": "Nitin Joshi",
+    "age": 29,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Ahilya Chest Hospital",
+    "city": "Indore"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-12-02",
+  "discharge_date": "2026-12-04",
+  "diagnoses": [
+    {
+      "description": "Acute exacerbation of bronchial asthma",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "Room",
+      "category": "room",
+      "quantity": 2,
+      "amount": 3000
+    },
+    {
+      "description": "Nebulization",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 1200
+    },
+    {
+      "description": "Doctor visit",
+      "category": "consultation",
+      "quantity": null,
+      "amount": 1600
+    },
+    {
+      "description": "Dawaiyan",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 2700
+    }
+  ],
+  "total_amount": 8500,
+  "discount": null,
+  "net_payable": 8500,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t52: hinglish / discharge_summary
+
+```
+ARAVALI SURGICAL HOSPITAL, GURUGRAM
+Discharge Summary
+Patient: Mrs. Meenakshi Yadav     Age: 47     Sex: F
+Policy No: SGI/HL/2026/0099123
+Admit: 20-09-2026        Discharge: 22-09-2026
+Diagnosis: Cholelithiasis with chronic cholecystitis (K80.1)
+Operation: Laparoscopic cholecystectomy (21-09-2026)
+Mareez ko 6 mahine se khana khane ke baad pet ke upar dard hota tha. USG mein pathri mili.
+Operation theek raha, drain nahi lagaya.
+Salah: Halka khana khayein, ghee-tel kam, 7 din baad tanke check karwayein.
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "hinglish",
+  "patient": {
+    "name": "Meenakshi Yadav",
+    "age": 47,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "Aravali Surgical Hospital",
+    "city": "Gurugram"
+  },
+  "policy_number": "SGI/HL/2026/0099123",
+  "claim_number": null,
+  "admission_date": "2026-09-20",
+  "discharge_date": "2026-09-22",
+  "diagnoses": [
+    {
+      "description": "Cholelithiasis with chronic cholecystitis",
+      "icd10": "K80.1"
+    }
+  ],
+  "procedures": [
+    "Laparoscopic cholecystectomy"
+  ],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t53: hinglish / pharmacy_bill
+
+```
+TAPI MEDICAL, SURAT
+Bill no 5512                 Tarikh: 22/11/2026
+Mareez: Mansukhbhai Patel (umar 70)
+Dawai                         Qty      Rakam
+Tab Metformin 1000             60     120.00
+Tab Sitagliptin 50             30     690.00
+Tab Rosuvastatin 10            30     255.00
+                       Total         1065.00
+                       Discount        65.00
+                       Net           1000.00
+Note: Sugar ki dawai khane ke saath leni hai, roz walk karein.
+```
+
+```json
+{
+  "document_type": "pharmacy_bill",
+  "language": "hinglish",
+  "patient": {
+    "name": "Mansukhbhai Patel",
+    "age": 70,
+    "gender": null
+  },
+  "hospital": {
+    "name": "Tapi Medical",
+    "city": "Surat"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "Tab Metformin 1000",
+      "category": "pharmacy",
+      "quantity": 60,
+      "amount": 120
+    },
+    {
+      "description": "Tab Sitagliptin 50",
+      "category": "pharmacy",
+      "quantity": 30,
+      "amount": 690
+    },
+    {
+      "description": "Tab Rosuvastatin 10",
+      "category": "pharmacy",
+      "quantity": 30,
+      "amount": 255
+    }
+  ],
+  "total_amount": 1065,
+  "discount": 65,
+  "net_payable": 1000,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t54: hinglish / claim_form
+
+```
+BHARAT RAKSHA HEALTH INSURANCE - CASHLESS PRE-AUTH REQUEST
+Hospital: Gomti Heart Institute, Lucknow
+Patient: Anwar Hussain        Age: 63       Male
+Policy No: BRH/SNR/2026/220871
+Planned admission: 29/11/2026
+Diagnosis: Triple vessel coronary artery disease (I25.1)
+Proposed treatment: PTCA with 2 stents
+History: Mareez ko 2 mahine se chalne par seene mein dard hota hai, aaram karne se theek
+ho jata hai. Angiography mein teen nason mein blockage mila.
+Estimated cost:
+   PTCA package ....................... 1,80,000
+   Stents (2) ......................... 70,000
+   Room & ICU ......................... 25,000
+   Medicines .......................... 15,000
+   Total estimate ..................... 2,90,000
+```
+
+```json
+{
+  "document_type": "claim_form",
+  "language": "hinglish",
+  "patient": {
+    "name": "Anwar Hussain",
+    "age": 63,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Gomti Heart Institute",
+    "city": "Lucknow"
+  },
+  "policy_number": "BRH/SNR/2026/220871",
+  "claim_number": null,
+  "admission_date": "2026-11-29",
+  "discharge_date": null,
+  "diagnoses": [
+    {
+      "description": "Triple vessel coronary artery disease",
+      "icd10": "I25.1"
+    }
+  ],
+  "procedures": [
+    "PTCA with 2 stents"
+  ],
+  "line_items": [
+    {
+      "description": "PTCA package",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 180000
+    },
+    {
+      "description": "Stents (2)",
+      "category": "consumables",
+      "quantity": 2,
+      "amount": 70000
+    },
+    {
+      "description": "Room & ICU",
+      "category": "room",
+      "quantity": null,
+      "amount": 25000
+    },
+    {
+      "description": "Medicines",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 15000
+    }
+  ],
+  "total_amount": 290000,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t55: hinglish / lab_report
+
+```
+PINK CITY PATH LAB, JAIPUR
+Patient: Vikramaditya Shekhawat       M / 40        Date: 30/11/2026
+LIVER FUNCTION TEST
+  SGPT (ALT)      145   U/L    (< 40)    HIGH
+  SGOT (AST)       98   U/L    (< 40)    HIGH
+  Bilirubin total  0.9  mg/dL
+Remarks: Liver enzymes badhe hue hain, fatty liver ki sambhavna hai. USG abdomen karayein
+aur doctor se milein. Sharab se parhez karein.
+Charges: LFT Rs 700
+```
+
+```json
+{
+  "document_type": "lab_report",
+  "language": "hinglish",
+  "patient": {
+    "name": "Vikramaditya Shekhawat",
+    "age": 40,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Pink City Path Lab",
+    "city": "Jaipur"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [
+    {
+      "description": "Probable fatty liver",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "LFT",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 700
+    }
+  ],
+  "total_amount": 700,
+  "discount": null,
+  "net_payable": 700,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t56: hinglish / hospital_bill
+
+```
+RAJENDRA NAGAR EMERGENCY HOSPITAL, PATNA
+Emergency / Day-care Bill        Date: 18/11/2026
+Patient: Golu Paswan      12 saal      M
+Bimari: Kutte ka kaatna (dog bite), category III
+Bachche ke pair pe gehra ghaav tha. Ghaav saaf karke dressing ki gayi.
+  ARV injection (dose 1) ............. 450
+  Immunoglobulin (RIG) ............... 2,800
+  Dressing ........................... 300
+  Emergency charges .................. 500
+  Total .............................. 4,050
+Agla ARV dose: 3rd, 7th aur 28th din pe lagwana hai.
+```
+
+```json
+{
+  "document_type": "hospital_bill",
+  "language": "hinglish",
+  "patient": {
+    "name": "Golu Paswan",
+    "age": 12,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Rajendra Nagar Emergency Hospital",
+    "city": "Patna"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-11-18",
+  "discharge_date": "2026-11-18",
+  "diagnoses": [
+    {
+      "description": "Dog bite, category III",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "ARV injection (dose 1)",
+      "category": "pharmacy",
+      "quantity": 1,
+      "amount": 450
+    },
+    {
+      "description": "Immunoglobulin (RIG)",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 2800
+    },
+    {
+      "description": "Dressing",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 300
+    },
+    {
+      "description": "Emergency charges",
+      "category": "other",
+      "quantity": null,
+      "amount": 500
+    }
+  ],
+  "total_amount": 4050,
+  "discount": null,
+  "net_payable": 4050,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t57: hinglish / discharge_summary
+
+```
+VIDARBHA MEDICAL HOSPITAL, NAGPUR
+Discharge Summary
+Naam: Shankar Uikey        Umar: 52        Purush
+Admit: 12/05/2026          Discharge: 15/05/2026
+Diagnosis: 1. Heat stroke   2. Acute kidney injury
+Mareez dopahar mein khet mein kaam karte hue behosh ho gaye the. Temperature 106 F tha.
+Cooling aur IV fluids diye gaye, creatinine 3.1 se 1.2 pe aaya.
+Salah: Dhoop mein kaam na karein, paani aur ORS zyada piyein.
+```
+
+```json
+{
+  "document_type": "discharge_summary",
+  "language": "hinglish",
+  "patient": {
+    "name": "Shankar Uikey",
+    "age": 52,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Vidarbha Medical Hospital",
+    "city": "Nagpur"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": "2026-05-12",
+  "discharge_date": "2026-05-15",
+  "diagnoses": [
+    {
+      "description": "Heat stroke",
+      "icd10": null
+    },
+    {
+      "description": "Acute kidney injury",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t58: hinglish / claim_form
+
+```
+REIMBURSEMENT CLAIM FORM
+Hospital: Ambala Bone & Joint Clinic, Ambala
+Patient: Jaspreet Kaur Gill, umar 38, female
+Policy No: NEI/26/HL/91277        Claim No: RMB-26-0108812
+Bharti: 07/07/2026         Chutti: 08/07/2026
+Bimari: Distal radius fracture, left wrist (S52.5)
+Operation: Closed reduction aur K-wire fixation, left wrist
+Claim details:
+  Surgery ............................ 25,000
+  Room ............................... 3,500
+  Dawaiyan ........................... 1,900
+  X-ray .............................. 1,200
+  Total claim ........................ 31,600
+Ghoshna: Saari jaankari sahi hai, original bills saath mein hain.
+```
+
+```json
+{
+  "document_type": "claim_form",
+  "language": "hinglish",
+  "patient": {
+    "name": "Jaspreet Kaur Gill",
+    "age": 38,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "Ambala Bone & Joint Clinic",
+    "city": "Ambala"
+  },
+  "policy_number": "NEI/26/HL/91277",
+  "claim_number": "RMB-26-0108812",
+  "admission_date": "2026-07-07",
+  "discharge_date": "2026-07-08",
+  "diagnoses": [
+    {
+      "description": "Distal radius fracture, left wrist",
+      "icd10": "S52.5"
+    }
+  ],
+  "procedures": [
+    "Closed reduction and K-wire fixation, left wrist"
+  ],
+  "line_items": [
+    {
+      "description": "Surgery",
+      "category": "procedure",
+      "quantity": null,
+      "amount": 25000
+    },
+    {
+      "description": "Room",
+      "category": "room",
+      "quantity": null,
+      "amount": 3500
+    },
+    {
+      "description": "Dawaiyan",
+      "category": "pharmacy",
+      "quantity": null,
+      "amount": 1900
+    },
+    {
+      "description": "X-ray",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 1200
+    }
+  ],
+  "total_amount": 31600,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t59: hinglish / other
+
+```
+DR. KAVITA SAXENA CLINIC, KOTA
+MEDICAL CERTIFICATE                         Date: 25/11/2026
+Certify kiya jata hai ki Mr. Lokesh Meghwal (umar 22, male) ko viral fever hai
+aur woh 23/11/2026 se mere ilaj mein hain. Unhe 5 din aaram ki salah di gayi hai.
+Woh 28/11/2026 se college ja sakte hain.
+Sign & stamp
+```
+
+```json
+{
+  "document_type": "other",
+  "language": "hinglish",
+  "patient": {
+    "name": "Lokesh Meghwal",
+    "age": 22,
+    "gender": "male"
+  },
+  "hospital": {
+    "name": "Dr. Kavita Saxena Clinic",
+    "city": "Kota"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [
+    {
+      "description": "Viral fever",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [],
+  "total_amount": null,
+  "discount": null,
+  "net_payable": null,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
+
+## t60: hinglish / lab_report
+
+```
+DADAR DIAGNOSTICS, MUMBAI
+Patient: Snehal Pawar       F / 26       Sample: 04/12/2026
+  Dengue NS1 antigen ........ POSITIVE
+  Dengue IgM ................ Negative
+  Platelets ................. 1,32,000 /cumm
+History: Mareez ko 2 din se tez bukhar hai aur body pain bhi hai.
+Remarks: Dengue ka early stage lagta hai. Platelet roz check karayein, paani zyada piyein.
+Charges: NS1 Rs 600, CBC Rs 250, Total Rs 850
+```
+
+```json
+{
+  "document_type": "lab_report",
+  "language": "hinglish",
+  "patient": {
+    "name": "Snehal Pawar",
+    "age": 26,
+    "gender": "female"
+  },
+  "hospital": {
+    "name": "Dadar Diagnostics",
+    "city": "Mumbai"
+  },
+  "policy_number": null,
+  "claim_number": null,
+  "admission_date": null,
+  "discharge_date": null,
+  "diagnoses": [
+    {
+      "description": "Early dengue infection",
+      "icd10": null
+    }
+  ],
+  "procedures": [],
+  "line_items": [
+    {
+      "description": "NS1",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 600
+    },
+    {
+      "description": "CBC",
+      "category": "investigation",
+      "quantity": null,
+      "amount": 250
+    }
+  ],
+  "total_amount": 850,
+  "discount": null,
+  "net_payable": 850,
+  "currency": "INR"
+}
+```
+
+- [ ] label checked
