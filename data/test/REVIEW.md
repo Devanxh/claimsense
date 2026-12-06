@@ -169,7 +169,7 @@ Advice:
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -402,7 +402,7 @@ Kindly correlate clinically.            -- End of Report --
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -487,7 +487,7 @@ Rs. Eleven thousand nine hundred only
   ],
   "total_amount": 11900,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 11900,
   "currency": "INR"
 }
 ```
@@ -542,7 +542,7 @@ Advice : Tab Iron + Calcium x 3 months. Suture removal on day 7.
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -621,7 +621,7 @@ Authorised Signatory
   ],
   "total_amount": 64565,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 64565,
   "currency": "INR"
 }
 ```
@@ -771,7 +771,7 @@ Get well soon
   ],
   "total_amount": 849.6,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 849.6,
   "currency": "INR"
 }
 ```
@@ -832,7 +832,7 @@ Advice : Tab Amoxiclav 625 BD x 5 days, inhalers as before, review after 1 week.
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -975,7 +975,7 @@ Charges : Malaria Ag card 450 | Peripheral smear 150 | CBC 300 | Total 900 (paid
   ],
   "total_amount": 900,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 900,
   "currency": "INR"
 }
 ```
@@ -1032,7 +1032,7 @@ Consultation fee Rs. 600/- received.
   ],
   "total_amount": 600,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 600,
   "currency": "INR"
 }
 ```
@@ -1084,7 +1084,7 @@ Advice: Tab Cefuroxime 500 BD x 5 days, no heavy lifting for 4 weeks,
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -1223,7 +1223,7 @@ Advice: Tab Cefuroxime 500 BD x 5 days, no heavy lifting for 4 weeks,
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -1292,7 +1292,7 @@ Cetirizine 10 टैबलेट            १०         २५.००
   ],
   "total_amount": 275,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 275,
   "currency": "INR"
 }
 ```
@@ -1450,7 +1450,7 @@ Cetirizine 10 टैबलेट            १०         २५.००
   ],
   "total_amount": 550,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 550,
   "currency": "INR"
 }
 ```
@@ -1498,7 +1498,7 @@ SpO2 भर्ती के समय 86% थी, छुट्टी के स�
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -1635,7 +1635,7 @@ Procedure : Coronary angiography (CAG) via right radial route on 08-Sep-2026 -
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -1712,7 +1712,7 @@ Bill ka bhugtan cash mein ho gaya hai.
   ],
   "total_amount": 9150,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 9150,
   "currency": "INR"
 }
 ```
@@ -1763,7 +1763,7 @@ aaye ya bleeding ho to turant aayein.
   "total_amount": null,
   "discount": null,
   "net_payable": null,
-  "currency": null
+  "currency": "INR"
 }
 ```
 
@@ -1825,7 +1825,7 @@ Note: Dawai khana khane ke baad lena hai. Ek mahine ka stock hai.
   ],
   "total_amount": 491,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 491,
   "currency": "INR"
 }
 ```
@@ -1961,7 +1961,7 @@ Charges: Thyroid profile Rs 650 (paid online)
   ],
   "total_amount": 650,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 650,
   "currency": "INR"
 }
 ```
@@ -2091,7 +2091,7 @@ Fees: Rs 500 (cash)
   ],
   "total_amount": 500,
   "discount": null,
-  "net_payable": null,
+  "net_payable": 500,
   "currency": "INR"
 }
 ```

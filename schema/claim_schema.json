@@ -208,13 +208,12 @@
       "type": [
         "number",
         "null"
-      ]
+      ],
+      "description": "Total minus discount; equals total_amount when there is no discount. Null on claim forms / estimates unless a net amount is printed."
     },
     "currency": {
-      "enum": [
-        "INR",
-        null
-      ]
+      "const": "INR",
+      "description": "Always INR"
     }
   }
 }

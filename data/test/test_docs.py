@@ -19,7 +19,10 @@ REVIEWED = {"t01", "t02", "t03", "t04", "t05", "t06", "t07"}
 def add(id, lang, doc_type, document, *, name=None, age=None, gender=None, hosp=None, city=None,
         policy=None, claim=None, adm=None, dis=None, dx=(), proc=(), items=(),
         total=None, disc=None, net=None):
-    has_money = bool(items) or any(v is not None for v in (total, disc, net))
+    # Conventions (agreed Dec 6): currency always INR; net payable = total on non-claim-form
+    # documents with no discount.
+    if net is None and total is not None and not disc and doc_type != "claim_form":
+        net = total
     DOCS.append({
         "id": id,
         "document": document.strip("\n"),
@@ -38,7 +41,7 @@ def add(id, lang, doc_type, document, *, name=None, age=None, gender=None, hosp=
             "total_amount": total,
             "discount": disc,
             "net_payable": net,
-            "currency": "INR" if has_money else None,
+            "currency": "INR",
         },
     })
 

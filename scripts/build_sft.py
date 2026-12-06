@@ -74,6 +74,16 @@ def clean(obj, doc=""):
             obj[k] = obj[k].strip().lower()
     if doc:
         obj["language"] = language_from_doc(doc, obj.get("language"))
+    # Convention: currency is always INR (every document here is Indian)
+    obj["currency"] = "INR"
+    # Convention: on bills with no discount, net payable = total. Claim forms / estimates have no
+    # "payable" amount, so net stays null there unless a different net amount is printed.
+    total, disc, net = obj.get("total_amount"), obj.get("discount"), obj.get("net_payable")
+    if obj.get("document_type") == "claim_form":
+        if net is not None and total is not None and not disc and abs(net - total) < 1:
+            obj["net_payable"] = None
+    elif net is None and total is not None and not disc:
+        obj["net_payable"] = total
     for i in obj.get("line_items") or []:
         if isinstance(i, dict):
             if isinstance(i.get("category"), str):
