@@ -329,7 +329,7 @@ Received with thanks.
 """, name="Zoya Siddiqui", age=8, gender="female", hosp="Upper Lake Children's Hospital", city="Bhopal",
     adm="2026-06-22", dis="2026-06-22",
     dx=[("Acute gastroenteritis with mild dehydration", None)],
-    items=[("IV fluids & cannulation", "procedure", None, 1200), ("Emergency consultation", "consultation", None, 800),
+    items=[("IV fluids & cannulation", "other", None, 1200), ("Emergency consultation", "consultation", None, 800),
            ("Medicines", "pharmacy", None, 640), ("Stool R/M, CBC", "investigation", None, 550)],
     total=3190, disc=190, net=3000)
 
@@ -693,7 +693,7 @@ Net Payable                                     13,695.00
 """, name="Arnav Kulkarni", age=1, gender="male", hosp="Deccan Gymkhana Children's Clinic & Nursing Home", city="Pune",
     policy="FMG-2026-778120", adm="2026-11-21", dis="2026-11-24",
     dx=[("Acute bronchiolitis", "J21.9")],
-    items=[("Room charges", "room", 3, 7200), ("Nebulisation", "procedure", 6, 900),
+    items=[("Room charges", "room", 3, 7200), ("Nebulisation", "other", 6, 900),
            ("Paediatrician visits", "consultation", 3, 1800), ("Medicines", "pharmacy", None, 2145.75),
            ("Lab & X-ray (CBC, CRP, CXR)", "investigation", None, 1650)],
     total=13695.75, net=13695)
@@ -1050,7 +1050,7 @@ Note: Mareez ko raat mein saans phoolne ki shikayat thi. Inhaler roz time pe len
 dhool aur dhuen se bachna hai.
 """, name="Nitin Joshi", age=29, gender="male", hosp="Ahilya Chest Hospital", city="Indore",
     adm="2026-12-02", dis="2026-12-04", dx=[("Acute exacerbation of bronchial asthma", None)],
-    items=[("Room", "room", 2, 3000), ("Nebulization", "procedure", None, 1200),
+    items=[("Room", "room", 2, 3000), ("Nebulization", "other", None, 1200),
            ("Doctor visit", "consultation", None, 1600), ("Dawaiyan", "pharmacy", None, 2700)],
     total=8500)
 
@@ -1135,9 +1135,9 @@ Bachche ke pair pe gehra ghaav tha. Ghaav saaf karke dressing ki gayi.
   Total .............................. 4,050
 Agla ARV dose: 3rd, 7th aur 28th din pe lagwana hai.
 """, name="Golu Paswan", age=12, gender="male", hosp="Rajendra Nagar Emergency Hospital", city="Patna",
-    adm="2026-11-18", dis="2026-11-18", dx=[("Dog bite, category III", None)],
+    dx=[("Dog bite, category III", None)],
     items=[("ARV injection (dose 1)", "pharmacy", None, 450), ("Immunoglobulin (RIG)", "pharmacy", None, 2800),
-           ("Dressing", "procedure", None, 300), ("Emergency charges", "other", None, 500)],
+           ("Dressing", "other", None, 300), ("Emergency charges", "other", None, 500)],
     total=4050)
 
 add("t57", "hinglish", "discharge_summary", """
@@ -1194,7 +1194,7 @@ History: Mareez ko 2 din se tez bukhar hai aur body pain bhi hai.
 Remarks: Dengue ka early stage lagta hai. Platelet roz check karayein, paani zyada piyein.
 Charges: NS1 Rs 600, CBC Rs 250, Total Rs 850
 """, name="Snehal Pawar", age=26, gender="female", hosp="Dadar Diagnostics", city="Mumbai",
-    dx=[("Early dengue infection", None)],
+    dx=[("Probable early dengue infection", None)],
     items=[("NS1", "investigation", None, 600), ("CBC", "investigation", None, 250)], total=850)
 
 

@@ -883,7 +883,7 @@ Received with thanks.
   "line_items": [
     {
       "description": "IV fluids & cannulation",
-      "category": "procedure",
+      "category": "other",
       "quantity": null,
       "amount": 1200
     },
@@ -2151,7 +2151,7 @@ Net Payable                                     13,695.00
     },
     {
       "description": "Nebulisation",
-      "category": "procedure",
+      "category": "other",
       "quantity": 6,
       "amount": 900
     },
@@ -3497,7 +3497,7 @@ dhool aur dhuen se bachna hai.
     },
     {
       "description": "Nebulization",
-      "category": "procedure",
+      "category": "other",
       "quantity": null,
       "amount": 1200
     },
@@ -3805,8 +3805,8 @@ Agla ARV dose: 3rd, 7th aur 28th din pe lagwana hai.
   },
   "policy_number": null,
   "claim_number": null,
-  "admission_date": "2026-11-18",
-  "discharge_date": "2026-11-18",
+  "admission_date": null,
+  "discharge_date": null,
   "diagnoses": [
     {
       "description": "Dog bite, category III",
@@ -3829,7 +3829,7 @@ Agla ARV dose: 3rd, 7th aur 28th din pe lagwana hai.
     },
     {
       "description": "Dressing",
-      "category": "procedure",
+      "category": "other",
       "quantity": null,
       "amount": 300
     },
@@ -4057,7 +4057,7 @@ Charges: NS1 Rs 600, CBC Rs 250, Total Rs 850
   "discharge_date": null,
   "diagnoses": [
     {
-      "description": "Early dengue infection",
+      "description": "Probable early dengue infection",
       "icd10": null
     }
   ],
