@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaimSense project explainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE work: a calm write-up for full-stack devs new to ML
+   IDEA a journal article whose figure is the thing itself: a messy bill turning into JSON
+   PICTURE bill text beside the JSON it becomes, matching fields marked in ultramarine
+   COLOUR white, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18
+   TYPE Spectral 500 headings + Inter body, JetBrains Mono for code
+   LAYOUT title and finding across the top, the bill-to-JSON figure full width beneath; reading column after */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e9f2);--mute:light-dark(#5d6170,#a3a7b8);--line:light-dark(#e3e4e9,#262838);--soft:light-dark(#f4f5f8,#151726);--blue:light-dark(#1d2bd8,#8d97ff);--blue-soft:light-dark(#e8eafd,#1c2150);--warn:light-dark(#9a5b00,#f0b45a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.col{max-width:720px}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,50px);max-width:900px}
+h2{font-size:clamp(26px,3.2vw,34px);margin-bottom:14px}
+h3{font-size:21px;margin-bottom:6px}
+p{margin:0 0 14px}
+a{color:var(--blue)}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+header{padding:clamp(32px,5vw,64px) 0 24px}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:760px;margin-top:16px}
+.lede b{color:var(--ink);font-weight:600}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0;border-block:1px solid var(--line);margin-top:28px;font-size:14.5px;white-space:nowrap}
+nav.scroll a{flex:none;color:var(--mute);text-decoration:none}
+nav.scroll a:hover{color:var(--blue)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:0;align-items:stretch;margin:28px 0 8px}
+.card{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:16px 18px;display:flex;flex-direction:column}
+.card .tag{font-size:13px;color:var(--mute);margin-bottom:10px}
+.card pre{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.65;flex:1}
+.bill{background:var(--soft)}
+mark{background:var(--blue-soft);color:var(--blue);padding:0 2px;border-radius:3px}
+.engine{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10px;gap:8px}
+.engine .box{border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:12px 10px;font-weight:600;font-size:15px;width:100%;background:var(--bg)}
+.engine .box small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:4px}
+.engine .arrow{font-size:13px;color:var(--mute)}
+.engine svg{width:100%;height:18px;color:var(--blue)}
+.cap{font-size:14px;color:var(--mute);margin:10px 0 0}
+section{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:12px;margin:20px 0}
+.fig-n{border-top:3px solid var(--blue);padding-top:8px}
+.fig-n b{display:block;font-family:Spectral,serif;font-weight:500;font-size:clamp(28px,3.4vw,36px);line-height:1.1;white-space:nowrap}
+.fig-n span{font-size:14px;color:var(--mute)}
+.steps{display:grid;gap:0;margin-top:20px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,.9fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;margin-top:2px}
+.step .dev{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:14.5px;color:var(--mute);align-self:start}
+.step .dev b{color:var(--ink);font-weight:600}
+.chart{margin-top:18px}
+.crow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 9.5em;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.track{position:relative;height:28px}
+.track::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:var(--line)}
+.seg{position:absolute;top:12px;height:4px;background:var(--blue);opacity:.35;border-radius:2px}
+.pt{position:absolute;top:6px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);border:2px solid var(--bg)}
+.pt.b{background:var(--mute)}.pt.r{background:var(--blue)}
+.cv{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.cv b{color:var(--blue)}
+.axis{display:grid;grid-template-columns:7.5em minmax(0,1fr) 9.5em;gap:12px;font-size:13px;color:var(--mute)}
+.axis div{display:flex;justify-content:space-between}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{border-left:3px solid var(--warn);padding:4px 0 4px 14px;color:var(--mute);font-size:15px;margin:18px 0}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:22px;margin-top:18px}
+.lessons div{border-top:1px solid var(--line);padding-top:12px}
+.lessons p{font-size:15px;color:var(--mute);margin:0}
+dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px 22px;margin:18px 0 0}
+dt{font-weight:600}
+dd{margin:0;color:var(--mute)}
+.time{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 20px;margin-top:16px}
+.time b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.done{color:var(--mute)}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.engine{padding:14px 0;flex-direction:row}.engine .box{width:auto;flex:1}.engine svg{width:40px;height:40px;transform:rotate(90deg)}.engine .arrow{display:none}.two{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:36px minmax(0,1fr)}.step .dev{grid-column:2}}
+@media(max-width:600px){.crow,.axis{grid-template-columns:5.5em minmax(0,1fr) 7.5em}dl{grid-template-columns:minmax(0,1fr)}dd{margin-bottom:8px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.time{grid-template-columns:5.5em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.pt.r{transition:left .6s ease}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>We taught a small open AI model to read Indian hospital bills and return clean JSON</h1>
+  <p class="lede">ClaimSense is our entry to the Adaptive Intelligence Challenge. On our own test documents it now gets <b>97% of facts right, up from 85%</b> for the model we started from, and it <b>stopped inventing values</b>. The biggest gains are on Hindi and Hinglish documents.</p>
+  <nav class="scroll" aria-label="Sections">
+    <a href="#challenge">The challenge</a><a href="#analogy">ML in dev terms</a><a href="#pipeline">What we built</a><a href="#results">Results</a><a href="#lessons">Bugs we hit</a><a href="#glossary">Glossary</a><a href="#next">What's next</a>
+  </nav>
+</header>
+
+<figure style="margin:0">
+  <div class="hero" role="img" aria-label="A noisy OCR'd hospital bill goes into the ClaimSense model and comes out as structured JSON with the same values">
+    <div class="card bill">
+      <div class="tag">Input: text of a scanned bill, OCR typos included</div>
+<pre><mark>SHlV SHAKTl NURSlNG H0ME</mark>
+Kankarbagh, <mark>Patna</mark>
+FlNAL BlLL       Bill No. 2611/O48
+Name: Sri <mark>Ramesh Prasad Yadav</mark>
+Age <mark>45</mark> Yr   Sex <mark>M</mark>
+D.O.A. <mark>9/10/2026</mark>  D.O.D. <mark>13/10/2026</mark>
+Diagnosis: <mark>Enteric fever (Typhoid)</mark>
+Bed charge 4 days @ 1000/-   <mark>4000/-</mark>
+Doctor visit                 2000/-
+Medicine                     3650/-
+Total                       <mark>11900/-</mark>
+                  PAID - Cash</pre>
+    </div>
+    <div class="engine">
+      <span class="arrow">reads</span>
+      <svg viewBox="0 0 100 18" aria-hidden="true"><line x1="2" y1="9" x2="90" y2="9" stroke="currentColor" stroke-width="2"/><polygon points="88,3 99,9 88,15" fill="currentColor"/></svg>
+      <div class="box">ClaimSense<small>Qwen3.5-4B + our 81–317 MB adapter</small></div>
+      <svg viewBox="0 0 100 18" aria-hidden="true"><line x1="2" y1="9" x2="90" y2="9" stroke="currentColor" stroke-width="2"/><polygon points="88,3 99,9 88,15" fill="currentColor"/></svg>
+      <span class="arrow">writes</span>
+    </div>
+    <div class="card">
+      <div class="tag">Output: JSON matching our schema</div>
+<pre>{
+  "document_type": "hospital_bill",
+  "hospital": {"name": "<mark>Shiv Shakti Nursing Home</mark>",
+               "city": "<mark>Patna</mark>"},
+  "patient": {"name": "<mark>Ramesh Prasad Yadav</mark>",
+              "age": <mark>45</mark>, "gender": "<mark>male</mark>"},
+  "admission_date": "<mark>2026-10-09</mark>",
+  "discharge_date": "<mark>2026-10-13</mark>",
+  "diagnoses": [{"description": "<mark>Enteric fever (typhoid)</mark>",
+                 "icd10": null}],
+  "line_items": [{"description": "Bed charge",
+                  "category": "room", "amount": <mark>4000</mark>}, …],
+  "total_amount": <mark>11900</mark>, "policy_number": null
+}</pre>
+    </div>
+  </div>
+  <figcaption class="cap">Test document t06 from our benchmark. Every highlighted value on the right comes from the highlighted text on the left: OCR typos fixed, dates normalised, nothing guessed. The policy number isn't on the bill, so it is <code>null</code>.</figcaption>
+</figure>
+
+<section id="challenge">
+  <div class="two">
+    <div>
+      <h2>The challenge: build a custom model, beat a baseline, release it openly</h2>
+      <p>The Adaptive Intelligence Challenge (by Adaption, hosted on HackCulture) asks each participant to build a custom AI model end to end on Adaption's platform, then publish it with open weights on Hugging Face and Kaggle.</p>
+      <p>Judges score <b>measurable improvement over a baseline</b> first, then dataset quality, real-world usefulness, how well the platform's tools were used, and how clean the release is. Solo entry, online, ₹3,00,000 prize pool. Submissions close <b>Dec 17, 11:59 PM IST</b>.</p>
+    </div>
+    <div>
+      <h3>Why this problem</h3>
+      <p>Indian health insurance runs on paper: hospital bills, discharge summaries and claim forms, often scanned, often in Hindi or Hinglish. Someone has to type the numbers into a claims system. General AI models are decent at English but weaker on Hindi, and they sometimes invent a policy number that isn't there.</p>
+      <p>A small model trained for exactly this job can be cheap to run, private (it runs on your own server), and measurably better. The test shows it: <b>+19 points on Hindi</b> documents.</p>
+    </div>
+  </div>
+</section>
+
+<section id="analogy">
+  <h2>Machine learning in terms a full-stack dev already knows</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>ML term</th><th>Closest dev idea</th><th>In this project</th></tr></thead>
+    <tbody>
+      <tr><td data-l="ML term"><b>Base model</b></td><td data-l="Dev idea">A big open-source dependency you didn't write</td><td data-l="Project">Qwen3.5-4B, an open model with 4 billion parameters (about 8 GB)</td></tr>
+      <tr><td data-l="ML term"><b>Fine-tuning</b></td><td data-l="Dev idea">Teaching by example instead of writing rules</td><td data-l="Project">Show it ~5,000 bills with the correct JSON; it learns the pattern</td></tr>
+      <tr><td data-l="ML term"><b>LoRA adapter</b></td><td data-l="Dev idea">A patch file applied on top of the dependency</td><td data-l="Project">An 81–317 MB file of learned changes; the 8 GB base stays untouched</td></tr>
+      <tr><td data-l="ML term"><b>Training data</b></td><td data-l="Dev idea">Fixtures / seed data</td><td data-l="Project">4,961 synthetic documents with their correct JSON</td></tr>
+      <tr><td data-l="ML term"><b>Test set</b></td><td data-l="Dev idea">Integration tests written separately from the code</td><td data-l="Project">60 hand-written documents the model never saw while training</td></tr>
+      <tr><td data-l="ML term"><b>Benchmark</b></td><td data-l="Dev idea">Running the test suite and reading the report</td><td data-l="Project">A Kaggle notebook scores every model on all 60 documents</td></tr>
+      <tr><td data-l="ML term"><b>Schema</b></td><td data-l="Dev idea">An API contract (OpenAPI / JSON Schema)</td><td data-l="Project"><code>claim_schema.json</code>: 15 fields every answer must have</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pipeline">
+  <h2>What we built, in six steps</h2>
+  <p class="col">Most of the work wasn't the AI itself. It was data quality and honest testing, the same discipline as shipping any backend.</p>
+  <div class="steps">
+    <div class="step"><div class="dot">1</div><div><h3>Define the contract</h3><p>A JSON schema with 15 fields: document type, language, patient, hospital, policy and claim numbers, dates, diagnoses (with ICD-10 codes), procedures, bill line items, totals. Missing on the document means <code>null</code>, never a guess.</p></div><div class="dev"><b>Like:</b> writing the API spec before the handler.</div></div>
+    <div class="step"><div class="dot">2</div><div><h3>Generate training data with Adaption</h3><p>Adaption's "Invent a Dataset" wrote 5,350 realistic fake documents from a prompt we designed: bills, discharge summaries, claim forms, pharmacy bills and lab reports, with OCR typos, in English, Hindi and Hinglish, each paired with its correct JSON. Cost: about 536 of 1,250 credits.</p></div><div class="dev"><b>Like:</b> a seed script that generates fixtures, but the generator is another AI.</div></div>
+    <div class="step"><div class="dot">3</div><div><h3>Validate every generated row</h3><p>A filter script drops rows whose JSON is broken, whose line items don't add up to the total, or whose answer contains an amount or ID that isn't in the document (a sign of invention). It also fixes small drift like <code>"Male"</code> → <code>"male"</code>. 4,961 of 5,350 rows survived (93%).</p></div><div class="dev"><b>Like:</b> input validation plus a linter on your fixtures, so bad data never reaches production.</div></div>
+    <div class="step"><div class="dot">4</div><div><h3>Write an independent test set</h3><p>60 documents written by hand, outside Adaption, so the model can't have memorised them: 25 English, 17 Hindi, 17 Hinglish, 1 bilingual, with hard cases like lakh-format amounts, Devanagari digits, round-offs and advance payments. Every label was checked by an AI review agent; the human review is in progress.</p></div><div class="dev"><b>Like:</b> tests written by someone other than the implementer, so they can't share the same blind spot.</div></div>
+    <div class="step"><div class="dot">5</div><div><h3>Train with AutoScientist</h3><p>Adaption's AutoScientist fine-tunes the base model, scores itself, adjusts its settings and repeats. We ran it three times. Training cost zero credits.</p></div><div class="dev"><b>Like:</b> CI that also auto-tunes its own config between runs.</div></div>
+    <div class="step"><div class="dot">6</div><div><h3>Benchmark on a free Kaggle GPU</h3><p>A notebook loads the base model and each adapter, runs all test documents, and scores every field. A comparison script then checks the gain is real and not luck: per-document wins and losses, plus a confidence range.</p></div><div class="dev"><b>Like:</b> a test report with flaky-test detection, before you claim the fix works.</div></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2>The trained model beats the base model in every language</h2>
+  <div class="figs">
+    <div class="fig-n"><b>0.85 → 0.97</b><span>facts extracted correctly (F1)</span></div>
+    <div class="fig-n"><b>26 of 30</b><span>documents improved, 1 got worse</span></div>
+    <div class="fig-n"><b>2.5% → 0%</b><span>values invented by the model</span></div>
+    <div class="fig-n"><b>+8 to +17</b><span>points: range for the true gain</span></div>
+  </div>
+  <div class="chart" id="chart" aria-label="F1 score by language, base model versus run 2"></div>
+  <div class="axis"><span></span><div><span>0.70</span><span>0.85</span><span>1.00</span></div><span></span></div>
+  <div class="legend"><span><i style="background:var(--mute)"></i>Base Qwen3.5-4B</span><span><i style="background:var(--blue)"></i>ClaimSense run 2</span></div>
+  <p class="note">Interim numbers: the first 30 test documents, scored Dec 6. The full 60-document benchmark comparing the base model, run 2 and run 3 is running now; the published numbers will come from it.</p>
+  <h3 style="margin-top:28px">Three training runs</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Run</th><th>Training data</th><th class="n">Self-reported win rate</th><th class="n">Test F1 (30 docs)</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Run">Base model</td><td data-l="Data">none</td><td class="n" data-l="Win rate">n/a</td><td class="n" data-l="Test F1">0.849</td></tr>
+      <tr><td data-l="Run">Run 1</td><td data-l="Data">2,338 English rows</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.958</td></tr>
+      <tr><td data-l="Run">Run 2</td><td data-l="Data">4,961 rows, 3 languages</td><td class="n" data-l="Win rate">0.83</td><td class="n" data-l="Test F1"><b>0.972</b></td></tr>
+      <tr><td data-l="Run">Run 3</td><td data-l="Data">4,961 rows, consistent conventions</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">running</td></tr>
+    </tbody>
+  </table></div>
+  <p class="cap">"Win rate" is Adaption's own head-to-head judgement against the base model. It's useful, but our independent test set is what we trust.</p>
+</section>
+
+<section id="lessons">
+  <h2>Bugs we hit, and what they taught us</h2>
+  <div class="lessons">
+    <div><h3>The generator ignored our language mix</h3><p>We asked for 50% English, 25% Hindi, 25% Hinglish and got 76% English. Fix: one batch per language. Lesson: check the distribution of generated data, not just a few samples.</p></div>
+    <div><h3>Labels said "Hindi", text said otherwise</h3><p>The generator's language label didn't match the actual script mix. Fix: compute the label from the text itself (share of Devanagari letters).</p></div>
+    <div><h3>"Hallucinations" that were really conventions</h3><p>The model copied the total into <code>net_payable</code> when there was no discount; our labels said <code>null</code>. 70% of the training data did it the model's way. We picked one rule and applied it everywhere, like settling a team code-style debate.</p></div>
+    <div><h3>The scorer was too strict</h3><p>"Emergency LSCS" was marked wrong against "Emergency lower segment caesarean section". Fix: abbreviation-aware matching, with sanity tests so it doesn't accept wrong answers like "fever" for dengue.</p></div>
+    <div><h3>Test data leaking into training</h3><p>12 test names (like "Pooja Sharma") also appeared in the generated training data. We renamed them, and now check for overlap automatically.</p></div>
+    <div><h3>Kaggle gave us no GPU</h3><p>The first benchmark ran with zero GPUs and no internet. Kaggle needs a phone-verified account for both; the settings were silently ignored.</p></div>
+  </div>
+</section>
+
+<section id="glossary">
+  <h2>Glossary</h2>
+  <dl>
+    <dt>OCR</dt><dd>Optical character recognition: turning a scanned image into text. It introduces typos like <code>H0ME</code> for HOME.</dd>
+    <dt>F1 score</dt><dd>One number combining "of what it extracted, how much was right" (precision) and "of what was there, how much it found" (recall). 1.0 is perfect.</dd>
+    <dt>Hallucination</dt><dd>A value the model filled in that the document never states, like an invented policy number. The worst error for insurance.</dd>
+    <dt>Synthetic data</dt><dd>Realistic fake examples generated by another AI, so no real patient data is used.</dd>
+    <dt>ICD-10</dt><dd>The international code list for diagnoses, e.g. <code>A90</code> for dengue fever.</dd>
+    <dt>Hinglish</dt><dd>Hindi written in Latin letters mixed with English, e.g. "Mareez ko 3 din se bukhar hai".</dd>
+    <dt>Devanagari</dt><dd>The script Hindi is written in: हिन्दी.</dd>
+    <dt>Open weights</dt><dd>Publishing the trained model files so anyone can download and run them, like open-sourcing code.</dd>
+  </dl>
+</section>
+
+<section id="next">
+  <div class="two">
+    <div>
+      <h2>What's next before the deadline</h2>
+      <div class="time">
+        <b>Today</b><span>60-document benchmark: base vs run 2 vs run 3, pick the winner</span>
+        <b>Dec 8–9</b><span>Targeted data batch (strongly Hindi documents and hard cases), maybe run 4; try Adaptive Data on real public forms and Visualize for dataset analysis</span>
+        <b>Dec 10–14</b><span>Publish the model and dataset on Hugging Face and Kaggle with a model card</span>
+        <b>Dec 15–17</b><span>GitHub repo, LinkedIn post, submit before 11:59 PM IST on Dec 17</span>
+      </div>
+    </div>
+    <div>
+      <h3>Where things stand</h3>
+      <div class="scroll"><table>
+        <tbody>
+          <tr><td>Training rows kept</td><td class="n">4,961</td></tr>
+          <tr><td>Test documents</td><td class="n">60</td></tr>
+          <tr><td>Training runs</td><td class="n">3</td></tr>
+          <tr><td>Credits left</td><td class="n">714 of 1,250</td></tr>
+          <tr><td>Data generation spent</td><td class="n">≈ 536</td></tr>
+          <tr><td>Training spent</td><td class="n">0</td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap">All documents, names, insurers and policy numbers in this project are fictional. No real patient data was used.</p>
+    </div>
+  </div>
+</section>
+</div>
+<footer><div class="wrap">ClaimSense · Adaptive Intelligence Challenge 2026 · status as of Dec 7, 2026</div></footer>
+
+<script>
+{
+  const rows = [
+    {k: "Overall", b: 0.849, r: 0.972},
+    {k: "English", b: 0.899, r: 0.983},
+    {k: "Hindi", b: 0.768, r: 0.953},
+    {k: "Hinglish", b: 0.810, r: 0.971}
+  ];
+  const lo = 0.70, hi = 1.00;
+  const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
+  const el = document.getElementById("chart");
+  el.innerHTML = rows.map(d => {
+    const gain = Math.round((d.r - d.b) * 100);
+    return `<div class="crow"><span>${d.k}</span><div class="track"><span class="seg" style="left:${x(d.b)}%;width:${(x(d.r) - x(d.b)).toFixed(2)}%"></span><span class="pt b" style="left:${x(d.b)}%" title="Base ${d.b}"></span><span class="pt r" style="left:${x(d.r)}%" title="Run 2 ${d.r}"></span></div><span class="cv">${d.b.toFixed(2)} → <b>${d.r.toFixed(2)}</b> (+${gain})</span></div>`;
+  }).join("");
+}
+</script>
+</body>
+</html>
