@@ -19,6 +19,9 @@ c = json.load(open(sys.argv[1])); c["base_model_name_or_path"] = "Qwen/Qwen3.5-4
 json.dump(c, open(sys.argv[2], "w"), indent=2)
 PY
 done
+cat > "$OUT/dataset-metadata.json" <<'JSON'
+{"title": "ClaimSense benchmark bundle", "id": "devanxhh/claimsense-bench", "licenses": [{"name": "CC-BY-4.0"}]}
+JSON
 (cd dist && rm -f claimsense-bench.zip && zip -qr claimsense-bench.zip claimsense-bench)
 du -sh "$OUT" dist/claimsense-bench.zip
 find "$OUT" -type f | sort
