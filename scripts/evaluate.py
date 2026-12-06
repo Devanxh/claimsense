@@ -156,6 +156,48 @@ def match_lists(gold_items, pred_items, same):
     return tp, len(pred_items) - tp, len(gold_items) - tp
 
 
+# Common Indian clinical abbreviations, expanded before comparing free-text names.
+ABBREV = {
+    "lscs": "lower segment caesarean section", "orif": "open reduction internal fixation",
+    "crif": "closed reduction internal fixation", "pcnl": "percutaneous nephrolithotomy",
+    "ursl": "ureteroscopic lithotripsy", "ptca": "percutaneous transluminal coronary angioplasty",
+    "cag": "coronary angiography", "copd": "chronic obstructive pulmonary disease",
+    "dm": "diabetes mellitus", "t2dm": "type 2 diabetes mellitus", "iol": "intraocular lens",
+    "phaco": "phacoemulsification", "des": "drug eluting stent", "lad": "left anterior descending",
+    "stemi": "st elevation myocardial infarction", "mi": "myocardial infarction",
+    "htn": "hypertension", "uti": "urinary tract infection", "re": "right eye", "le": "left eye",
+}
+STOP = {"of", "with", "the", "and", "a", "an", "to", "in", "on", "under", "via", "for",
+        "k", "c", "o", "kco", "known", "case"}  # "k/c/o" = known case of
+
+
+QUALIFIERS = {"acute", "chronic", "newly", "diagnosed", "resolved", "mild", "moderate", "severe",
+              "uncontrolled", "controlled", "probable", "suspected", "left", "right", "bilateral",
+              "primary", "secondary", "recurrent", "known"}
+
+
+def concept_tokens(s):
+    out = []
+    for t in norm_text(s).split():
+        out += ABBREV.get(t, t).split()
+    return {t for t in out if t not in STOP}
+
+
+def text_match(g, p):
+    """Same clinical concept: Jaccard >= 0.5 after abbreviation expansion, or one phrase is a
+    reasonably complete subset of the other ("Hypertension" vs "Hypertension, newly diagnosed")."""
+    a, b = concept_tokens(g), concept_tokens(p)
+    if not a or not b:
+        return a == b
+    if len(a & b) / len(a | b) >= 0.5:
+        return True
+    small, large = (a, b) if len(a) <= len(b) else (b, a)
+    if not small <= large:
+        return False
+    # a multi-word phrase inside a longer one counts; a single word only if the rest are qualifiers
+    return len(small) >= 2 or (large - small) <= QUALIFIERS
+
+
 def same_diagnosis(g, p):
     if not isinstance(g, dict) or not isinstance(p, dict):
         return False
@@ -164,11 +206,11 @@ def same_diagnosis(g, p):
         # match on ICD category (E11 vs E11.9 counts) — description must still roughly agree
         if str(gi).upper().split(".")[0] == str(pi).upper().split(".")[0]:
             return True
-    return jaccard(g.get("description", ""), p.get("description", "")) >= 0.5
+    return text_match(g.get("description", ""), p.get("description", ""))
 
 
 def same_procedure(g, p):
-    return jaccard(g, p) >= 0.5
+    return text_match(g, p)
 
 
 def same_line_item(g, p):
