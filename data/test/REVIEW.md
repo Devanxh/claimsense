@@ -595,15 +595,15 @@ Authorised Signatory
   ],
   "line_items": [
     {
-      "description": "Package - URSL",
+      "description": "Package - URSL (incl. room 2 days, OT, surgeon, anaesthesia)",
       "category": "procedure",
-      "quantity": 1,
+      "quantity": null,
       "amount": 55000
     },
     {
       "description": "DJ Stent",
       "category": "consumables",
-      "quantity": 1,
+      "quantity": null,
       "amount": 4200
     },
     {
@@ -626,7 +626,7 @@ Authorised Signatory
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t09: en / claim_form
 
@@ -706,7 +706,7 @@ Treating doctor : Dr. V. Malhotra (MD)
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t10: en / pharmacy_bill
 
@@ -776,7 +776,7 @@ Get well soon
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t11: en / discharge_summary
 
@@ -836,7 +836,7 @@ Advice : Tab Amoxiclav 625 BD x 5 days, inhalers as before, review after 1 week.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t12: en / hospital_bill
 
@@ -913,7 +913,7 @@ Received with thanks.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t13: en / lab_report
 
@@ -980,7 +980,7 @@ Charges : Malaria Ag card 450 | Peripheral smear 150 | CBC 300 | Total 900 (paid
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t14: en / other
 
@@ -1037,7 +1037,7 @@ Consultation fee Rs. 600/- received.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t15: en / discharge_summary
 
@@ -1088,7 +1088,7 @@ Advice: Tab Cefuroxime 500 BD x 5 days, no heavy lifting for 4 weeks,
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t16: hi / hospital_bill
 
@@ -1170,7 +1170,7 @@ Advice: Tab Cefuroxime 500 BD x 5 days, no heavy lifting for 4 weeks,
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t17: hi / discharge_summary
 
@@ -1227,7 +1227,7 @@ Advice: Tab Cefuroxime 500 BD x 5 days, no heavy lifting for 4 weeks,
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t18: hi / pharmacy_bill
 
@@ -1297,7 +1297,7 @@ Cetirizine 10 टैबलेट            १०         २५.००
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t19: hi / claim_form
 
@@ -1393,7 +1393,7 @@ Cetirizine 10 टैबलेट            १०         २५.००
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t20: hi / lab_report
 
@@ -1455,7 +1455,7 @@ Cetirizine 10 टैबलेट            १०         २५.००
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t21: hi / discharge_summary
 
@@ -1502,7 +1502,7 @@ SpO2 भर्ती के समय 86% थी, छुट्टी के स�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t22: hi / hospital_bill
 
@@ -1582,7 +1582,7 @@ SpO2 भर्ती के समय 86% थी, छुट्टी के स�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t23: mixed / discharge_summary
 
@@ -1639,7 +1639,7 @@ Procedure : Coronary angiography (CAG) via right radial route on 08-Sep-2026 -
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t24: hinglish / hospital_bill
 
@@ -1717,7 +1717,7 @@ Bill ka bhugtan cash mein ho gaya hai.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t25: hinglish / discharge_summary
 
@@ -1767,7 +1767,7 @@ aaye ya bleeding ho to turant aayein.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t26: hinglish / pharmacy_bill
 
@@ -1830,7 +1830,7 @@ Note: Dawai khana khane ke baad lena hai. Ek mahine ka stock hai.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t27: hinglish / claim_form
 
@@ -1911,7 +1911,7 @@ Original bills saath mein lagaye hain.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t28: hinglish / lab_report
 
@@ -1966,7 +1966,7 @@ Charges: Thyroid profile Rs 650 (paid online)
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t29: hinglish / hospital_bill
 
@@ -2040,7 +2040,7 @@ Note: Mareez ko 2 hafte baad DJ stent nikalne ke liye aana hai.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t30: hinglish / other
 
@@ -2096,7 +2096,7 @@ Fees: Rs 500 (cash)
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t31: en / hospital_bill
 
@@ -2181,7 +2181,7 @@ Net Payable                                     13,695.00
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t32: en / discharge_summary
 
@@ -2241,7 +2241,7 @@ Advice: Maintenance haemodialysis twice weekly, fistula exercises, low salt diet
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t33: en / claim_form
 
@@ -2341,7 +2341,7 @@ Expenses claimed (Rs.)
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t34: en / pharmacy_bill
 
@@ -2406,7 +2406,7 @@ Inj Methylcobalamin (5 amp)     1    410.00
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t35: en / lab_report
 
@@ -2478,7 +2478,7 @@ Billing: HbA1c 550 + FBS 80 + Lipid profile 450 = Rs 1080
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t36: en / hospital_bill
 
@@ -2563,7 +2563,7 @@ Balance due at discharge ..................... 15,000
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t37: en / discharge_summary
 
@@ -2611,7 +2611,7 @@ Advice: Limb elevation, Tab Amoxiclav x 5 days, review in 3 days.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t38: en / other
 
@@ -2668,7 +2668,7 @@ Payment: UPI
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t39: en / claim_form
 
@@ -2747,7 +2747,7 @@ Final bill break-up:
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t40: en / discharge_summary
 
@@ -2800,7 +2800,7 @@ Advice: No driving for 6 weeks, Tab Levetiracetam 500 BD, ortho review in 2 week
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t41: hi / hospital_bill
 
@@ -2885,7 +2885,7 @@ Advice: No driving for 6 weeks, Tab Levetiracetam 500 BD, ortho review in 2 week
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t42: hi / discharge_summary
 
@@ -2932,7 +2932,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t43: hi / pharmacy_bill
 
@@ -2996,7 +2996,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t44: hi / claim_form
 
@@ -3089,7 +3089,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t45: hi / lab_report
 
@@ -3160,7 +3160,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t46: hi / discharge_summary
 
@@ -3207,7 +3207,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t47: hi / hospital_bill
 
@@ -3277,7 +3277,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t48: hi / other
 
@@ -3332,7 +3332,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t49: hi / discharge_summary
 
@@ -3378,7 +3378,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t50: hi / hospital_bill
 
@@ -3445,7 +3445,7 @@ IV fluids और सहायक उपचार दिया गया। भ�
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t51: hinglish / hospital_bill
 
@@ -3521,7 +3521,7 @@ dhool aur dhuen se bachna hai.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t52: hinglish / discharge_summary
 
@@ -3572,7 +3572,7 @@ Salah: Halka khana khayein, ghee-tel kam, 7 din baad tanke check karwayein.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t53: hinglish / pharmacy_bill
 
@@ -3636,7 +3636,7 @@ Note: Sugar ki dawai khane ke saath leni hai, roz walk karein.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t54: hinglish / claim_form
 
@@ -3717,7 +3717,7 @@ Estimated cost:
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t55: hinglish / lab_report
 
@@ -3772,7 +3772,7 @@ Charges: LFT Rs 700
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t56: hinglish / hospital_bill
 
@@ -3818,7 +3818,7 @@ Agla ARV dose: 3rd, 7th aur 28th din pe lagwana hai.
     {
       "description": "ARV injection (dose 1)",
       "category": "pharmacy",
-      "quantity": 1,
+      "quantity": null,
       "amount": 450
     },
     {
@@ -3847,7 +3847,7 @@ Agla ARV dose: 3rd, 7th aur 28th din pe lagwana hai.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t57: hinglish / discharge_summary
 
@@ -3898,7 +3898,7 @@ Salah: Dhoop mein kaam na karein, paani aur ORS zyada piyein.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t58: hinglish / claim_form
 
@@ -3978,7 +3978,7 @@ Ghoshna: Saari jaankari sahi hai, original bills saath mein hain.
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t59: hinglish / other
 
@@ -4023,7 +4023,7 @@ Sign & stamp
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)
 
 ## t60: hinglish / lab_report
 
@@ -4083,4 +4083,4 @@ Charges: NS1 Rs 600, CBC Rs 250, Total Rs 850
 }
 ```
 
-- [ ] label checked
+- [ ] label checked (agent pre-checked; awaiting your review)

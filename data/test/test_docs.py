@@ -14,6 +14,8 @@ DOCS = []
 
 # Labels the user has checked by hand (update as review progresses).
 REVIEWED = {"t01", "t02", "t03", "t04", "t05", "t06", "t07"}
+# Second-pass review by an AI agent (Dec 6): clear errors fixed; judgement calls pending the user.
+AGENT_REVIEWED = {f"t{i:02d}" for i in range(8, 61)}
 
 
 def add(id, lang, doc_type, document, *, name=None, age=None, gender=None, hosp=None, city=None,
@@ -246,7 +248,7 @@ Authorised Signatory
     adm="2026-03-03", dis="2026-03-05",
     dx=[("Right lower ureteric calculus", "N20.1")],
     proc=["Ureteroscopic lithotripsy (URSL) with DJ stenting, right"],
-    items=[("Package - URSL", "procedure", 1, 55000), ("DJ Stent", "consumables", 1, 4200),
+    items=[("Package - URSL (incl. room 2 days, OT, surgeon, anaesthesia)", "procedure", None, 55000), ("DJ Stent", "consumables", None, 4200),
            ("Extra Medicines (outside package)", "pharmacy", None, 1865), ("CT KUB (pre-op)", "investigation", None, 3500)],
     total=64565)
 
@@ -1134,7 +1136,7 @@ Bachche ke pair pe gehra ghaav tha. Ghaav saaf karke dressing ki gayi.
 Agla ARV dose: 3rd, 7th aur 28th din pe lagwana hai.
 """, name="Golu Paswan", age=12, gender="male", hosp="Rajendra Nagar Emergency Hospital", city="Patna",
     adm="2026-11-18", dis="2026-11-18", dx=[("Dog bite, category III", None)],
-    items=[("ARV injection (dose 1)", "pharmacy", 1, 450), ("Immunoglobulin (RIG)", "pharmacy", None, 2800),
+    items=[("ARV injection (dose 1)", "pharmacy", None, 450), ("Immunoglobulin (RIG)", "pharmacy", None, 2800),
            ("Dressing", "procedure", None, 300), ("Emergency charges", "other", None, 500)],
     total=4050)
 
@@ -1205,7 +1207,7 @@ def main():
     for d in DOCS:
         g = d["gold"]
         lines += [f"## {d['id']}: {g['language']} / {g['document_type']}", "", "```", d["document"], "```", "",
-                  "```json", json.dumps(g, ensure_ascii=False, indent=2), "```", "", ("- [x] label checked" if d["id"] in REVIEWED else "- [ ] label checked"), ""]
+                  "```json", json.dumps(g, ensure_ascii=False, indent=2), "```", "", ("- [x] label checked" if d["id"] in REVIEWED else "- [ ] label checked (agent pre-checked; awaiting your review)" if d["id"] in AGENT_REVIEWED else "- [ ] label checked"), ""]
     (HERE / "REVIEW.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {len(DOCS)} docs -> gold.jsonl, REVIEW.md ({len(REVIEWED)} reviewed)")
 
