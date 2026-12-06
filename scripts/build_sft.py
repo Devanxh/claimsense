@@ -48,7 +48,22 @@ CATEGORIES = SCHEMA["properties"]["line_items"]["items"]["properties"]["category
 DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
 
-def clean(obj):
+def devanagari_share(doc):
+    letters = re.findall(r"[A-Za-z\u0900-\u097F]", doc)
+    return sum("\u0900" <= c <= "\u097F" for c in letters) / max(1, len(letters))
+
+
+def language_from_doc(doc, labelled):
+    """The generator's hi/mixed labels don't track the text, so derive them from the script mix."""
+    share = devanagari_share(doc)
+    if share >= 0.5:
+        return "hi"
+    if share >= 0.1:
+        return "mixed"
+    return labelled if labelled in ("en", "hinglish") else "en"
+
+
+def clean(obj, doc=""):
     """Fix harmless formatting drift in generated labels instead of dropping the row."""
     p = obj.get("patient")
     if isinstance(p, dict) and isinstance(p.get("gender"), str):
@@ -57,6 +72,8 @@ def clean(obj):
     for k in ("document_type", "language"):
         if isinstance(obj.get(k), str):
             obj[k] = obj[k].strip().lower()
+    if doc:
+        obj["language"] = language_from_doc(doc, obj.get("language"))
     for i in obj.get("line_items") or []:
         if isinstance(i, dict):
             if isinstance(i.get("category"), str):
@@ -156,7 +173,7 @@ def main():
             if not doc or obj is None:
                 dropped["unparseable"] = dropped.get("unparseable", 0) + 1
                 continue
-            obj = clean(obj)
+            obj = clean(obj, doc)
             errs = problems(obj, doc)
             if errs:
                 key = " ".join(errs[0].split(" ")[:2])

@@ -1235,7 +1235,7 @@ Advice: Tab Cefuroxime 500 BD x 5 days, no heavy lifting for 4 weeks,
 जय माँ तारा मेडिकल हॉल
 अशोक राजपथ, पटना
 कैश मेमो            क्र. ४५१२             दिनांक: ०२/१२/२०२६
-रोगी: सुनील कुमार
+रोगी: बैजनाथ चौरसिया
 दवा का नाम                   मात्रा        राशि
 Azithromycin 500 टैबलेट         ३        १२०.००
 Paracetamol 650 टैबलेट         १०         ३०.००
@@ -1250,7 +1250,7 @@ Cetirizine 10 टैबलेट            १०         २५.००
   "document_type": "pharmacy_bill",
   "language": "hi",
   "patient": {
-    "name": "सुनील कुमार",
+    "name": "बैजनाथ चौरसिया",
     "age": null,
     "gender": null
   },
