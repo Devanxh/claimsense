@@ -12,6 +12,7 @@ for run in "$@"; do
   [ -f "$src/adapter_config.json" ] || { echo "missing $src/adapter_config.json" >&2; exit 1; }
   mkdir -p "$dst"
   cp "$src"/adapter_model.safetensors "$dst/"
+  [ -f "$src/system_prompt.txt" ] && cp "$src/system_prompt.txt" "$dst/"  # prompt the adapter was trained with
   # Point the adapter at the public base model instead of the training provider's copy
   python3 - "$src/adapter_config.json" "$dst/adapter_config.json" <<'PY'
 import json, sys

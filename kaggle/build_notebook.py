@@ -79,17 +79,18 @@ print(type(model).__name__, f'{sum(p.numel() for p in model.parameters())/1e9:.2
 code("""
 THINK = re.compile(r'<think>.*?</think>', re.S)
 
-def build_prompt(doc):
+def build_prompt(doc, system):
     # Same text as training: system instructions + document in one user turn
-    msgs = [{'role': 'user', 'content': SYSTEM + '\\n\\nDocument:\\n' + doc}]
+    msgs = [{'role': 'user', 'content': system + '\\n\\nDocument:\\n' + doc}]
     return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
 
 @torch.no_grad()
-def predict(m, label):
+def predict(m, label, system=None):
+    system = system or SYSTEM
     rows, t0 = [], time.time()
     for i in range(0, len(gold), BATCH_SIZE):
         batch = gold[i:i + BATCH_SIZE]
-        enc = tok([build_prompt(r['document']) for r in batch], return_tensors='pt', padding=True).to(m.device)
+        enc = tok([build_prompt(r['document'], system) for r in batch], return_tensors='pt', padding=True).to(m.device)
         out = m.generate(**enc, max_new_tokens=MAX_NEW_TOKENS, do_sample=False, pad_token_id=tok.pad_token_id)
         for r, seq in zip(batch, out[:, enc['input_ids'].shape[1]:]):
             text = THINK.sub('', tok.decode(seq, skip_special_tokens=True)).strip()
@@ -115,7 +116,11 @@ for name, path in ADAPTERS.items():
         peft_model.load_adapter(path, adapter_name=name)
     peft_model.set_adapter(name)
     peft_model.eval()
-    pred_files[name] = predict(peft_model, name)
+    # Each adapter is tested with the instructions it was trained on, if it ships them
+    sp = Path(path) / 'system_prompt.txt'
+    system = sp.read_text(encoding='utf-8') if sp.exists() else SYSTEM
+    print(name, 'prompt:', 'own' if sp.exists() else 'current')
+    pred_files[name] = predict(peft_model, name, system)
 """)
 
 md("## Results")
