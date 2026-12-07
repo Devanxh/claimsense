@@ -195,26 +195,26 @@ Total                       <mark>11900/-</mark>
 <section id="results">
   <h2>The trained model beats the base model in every language</h2>
   <div class="figs">
-    <div class="fig-n"><b>0.85 → 0.97</b><span>facts extracted correctly (F1)</span></div>
-    <div class="fig-n"><b>26 of 30</b><span>documents improved, 1 got worse</span></div>
-    <div class="fig-n"><b>2.5% → 0%</b><span>values invented by the model</span></div>
-    <div class="fig-n"><b>+8 to +17</b><span>points: range for the true gain</span></div>
+    <div class="fig-n"><b>0.90 → 0.96</b><span>facts extracted correctly (F1)</span></div>
+    <div class="fig-n"><b>38 of 60</b><span>documents improved, 6 got worse</span></div>
+    <div class="fig-n"><b>3.7% → 3.3%</b><span>values invented by the model</span></div>
+    <div class="fig-n"><b>+2.4 to +8.2</b><span>points: range for the true gain</span></div>
   </div>
   <div class="chart" id="chart" aria-label="F1 score by language, base model versus run 2"></div>
   <div class="axis"><span></span><div><span>0.70</span><span>0.85</span><span>1.00</span></div><span></span></div>
   <div class="legend"><span><i style="background:var(--mute)"></i>Base Qwen3.5-4B</span><span><i style="background:var(--blue)"></i>ClaimSense run 2</span></div>
-  <p class="note">Interim numbers: the first 30 test documents, scored Dec 6. The full 60-document benchmark comparing the base model, run 2 and run 3 is running now; the published numbers will come from it.</p>
+  <p class="note">Final numbers: all 60 test documents, scored Dec 7 on a Kaggle T4 GPU. Run 2 and run 3 score the same within noise (0.957 vs 0.954), so we publish run 2. Hindi is the weakest language: the model sometimes writes diagnoses in Hindi instead of English and keeps titles such as श्रीमती on names.</p>
   <h3 style="margin-top:28px">Three training runs</h3>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Run</th><th>Training data</th><th class="n">Self-reported win rate</th><th class="n">Test F1 (30 docs)</th></tr></thead>
+    <thead><tr><th>Run</th><th>Training data</th><th class="n">Self-reported win rate</th><th class="n">Test F1 (60 docs)</th></tr></thead>
     <tbody>
-      <tr><td data-l="Run">Base model</td><td data-l="Data">none</td><td class="n" data-l="Win rate">n/a</td><td class="n" data-l="Test F1">0.849</td></tr>
-      <tr><td data-l="Run">Run 1</td><td data-l="Data">2,338 English rows</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.958</td></tr>
-      <tr><td data-l="Run">Run 2</td><td data-l="Data">4,961 rows, 3 languages</td><td class="n" data-l="Win rate">0.83</td><td class="n" data-l="Test F1"><b>0.972</b></td></tr>
-      <tr><td data-l="Run">Run 3</td><td data-l="Data">4,961 rows, consistent conventions</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">running</td></tr>
+      <tr><td data-l="Run">Base model</td><td data-l="Data">none</td><td class="n" data-l="Win rate">n/a</td><td class="n" data-l="Test F1">0.904</td></tr>
+      <tr><td data-l="Run">Run 1</td><td data-l="Data">2,338 English rows</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.958*</td></tr>
+      <tr><td data-l="Run">Run 2</td><td data-l="Data">4,961 rows, 3 languages</td><td class="n" data-l="Win rate">0.83</td><td class="n" data-l="Test F1"><b>0.957</b></td></tr>
+      <tr><td data-l="Run">Run 3</td><td data-l="Data">4,961 rows, consistent conventions</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.954</td></tr>
     </tbody>
   </table></div>
-  <p class="cap">"Win rate" is Adaption's own head-to-head judgement against the base model. It's useful, but our independent test set is what we trust.</p>
+  <p class="cap">"Win rate" is Adaption's own head-to-head judgement against the base model. It's useful, but our independent test set is what we trust. *Run 1 was scored only on the first 30 documents.</p>
 </section>
 
 <section id="lessons">
@@ -248,7 +248,7 @@ Total                       <mark>11900/-</mark>
     <div>
       <h2>What's next before the deadline</h2>
       <div class="time">
-        <b>Today</b><span>60-document benchmark: base vs run 2 vs run 3, pick the winner</span>
+        <b>Dec 7 ✓</b><span>60-document benchmark done: run 2 wins (0.904 → 0.957), chosen for release</span>
         <b>Dec 8–9</b><span>Targeted data batch (strongly Hindi documents and hard cases), maybe run 4; try Adaptive Data on real public forms and Visualize for dataset analysis</span>
         <b>Dec 10–14</b><span>Publish the model and dataset on Hugging Face and Kaggle with a model card</span>
         <b>Dec 15–17</b><span>GitHub repo, LinkedIn post, submit before 11:59 PM IST on Dec 17</span>
@@ -276,10 +276,10 @@ Total                       <mark>11900/-</mark>
 <script>
 {
   const rows = [
-    {k: "Overall", b: 0.849, r: 0.972},
-    {k: "English", b: 0.899, r: 0.983},
-    {k: "Hindi", b: 0.768, r: 0.953},
-    {k: "Hinglish", b: 0.810, r: 0.971}
+    {k: "Overall", b: 0.904, r: 0.957},
+    {k: "English", b: 0.953, r: 0.986},
+    {k: "Hindi", b: 0.845, r: 0.898},
+    {k: "Hinglish", b: 0.883, r: 0.969}
   ];
   const lo = 0.70, hi = 1.00;
   const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
