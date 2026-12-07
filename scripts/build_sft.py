@@ -63,9 +63,28 @@ def language_from_doc(doc, labelled):
     return labelled if labelled in ("en", "hinglish") else "en"
 
 
+TITLE = re.compile(r"^(श्रीमती|श्रीमान|श्री|सुश्री|कुमारी|कु\.|डॉ\.?|स्व\.|Smt|Shri|Sri|Mrs|Mr|Ms|Miss|Dr|Kum|Late|Baby(?!\s+of\b)|Master|Sh)\.?\s+", re.I)
+GENDER_CUE = re.compile(
+    r"(?i)\b(male|female|sex|gender|purush|mahila|ladka|ladki|beta|beti|son|daughter|wife|husband|w/o|s/o|d/o|"
+    r"mrs|mr|ms|smt|shri|sri|kum|miss|master|baby|he|she|his|her)\b|\d+\s*(y|yrs?|years?|saal|sal|varsh|वर्ष|साल)?[\s/,|-]+[mf]\b|"
+    r"\b[mf]\s*/\s*\d+|पुरुष|महिला|स्त्री|लिंग|पुत्र|पुत्री|पत्नी|पति|श्रीमती|श्री|कुमारी|सुश्री|बेटा|बेटी")
+
+
+def strip_title(name):
+    prev = None
+    while prev != name:
+        prev, name = name, TITLE.sub("", name).strip()
+    return name or prev
+
+
 def clean(obj, doc=""):
     """Fix harmless formatting drift in generated labels instead of dropping the row."""
     p = obj.get("patient")
+    # Convention: names without titles (Smt./Mr./श्रीमती ...); gender only if the document states or implies it
+    if isinstance(p, dict) and isinstance(p.get("name"), str):
+        p["name"] = strip_title(p["name"].strip())
+    if isinstance(p, dict) and p.get("gender") and doc and not GENDER_CUE.search(doc):
+        p["gender"] = None
     if isinstance(p, dict) and isinstance(p.get("gender"), str):
         g = p["gender"].strip().lower()
         p["gender"] = {"m": "male", "f": "female"}.get(g, g)
@@ -135,6 +154,8 @@ HINGLISH_WORDS = re.compile(r"\b(hai|hain|ka|ki|ke|ko|se|mein|nahi|din|dawai|mar
 
 
 def problems(obj, doc):
+    if re.search(r"\((fake|dummy|sample)\)", doc + json.dumps(obj), re.I):
+        return ["placeholder/celebrity name"]
     errs = []
     if META.search(doc[:300]):
         errs.append("meta preamble")

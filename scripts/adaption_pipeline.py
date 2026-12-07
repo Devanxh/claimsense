@@ -62,6 +62,23 @@ LANG_SPECS = {
                 "(e.g. 'Mareez ko 3 din se tez bukhar', 'dawai time pe lena', 'bill ka bhugtan ho gaya'). "
                 "Every document must contain at least 4 lines of Hinglish (history, notes, advice, remarks or "
                 "billing notes), not just an English bill. Label language = hinglish.",
+    # Targeted batches, aimed at the errors seen in the 60-document benchmark (Dec 7)
+    "hi-hard": "every document almost entirely in Hindi (Devanagari script), as small hospitals, clinics and chemists in "
+               "UP, Bihar, MP, Rajasthan and Uttarakhand write them: headings, labels, diagnoses, procedure names, "
+               "advice and line items in Devanagari (e.g. 'निदान: डेंगू रक्तस्रावी ज्वर', 'मूत्र मार्ग संक्रमण', "
+               "'लेप्रोस्कोपिक हर्निया ऑपरेशन'). In about 40% of documents the age, dates or amounts use Devanagari digits "
+               "(५४ वर्ष, ₹ ४,७५०). Most patient names carry a title (श्री, श्रीमती, कुमारी, सुश्री) that the completion drops. "
+               "In about 30% of documents the patient's sex is not stated anywhere and there is no gendered title, so "
+               "gender is null. Some documents list two or three separate conditions in one line ('मधुमेह व उच्च रक्तचाप'), "
+               "which become separate diagnosis entries. Completion diagnoses and procedures are always the standard "
+               "English medical names. Label language = hi.",
+    "hard": "documents in English (50%) and Hinglish (50%) that are hard to label: hedged or provisional diagnoses "
+            "('? dengue', 'suggestive of fatty liver', 'r/o typhoid') that become 'Probable ...'; one line listing "
+            "several conditions that become separate diagnoses, next to compound conditions that stay one "
+            "('gastroenteritis with dehydration'); names with titles (Mr., Mrs., Smt., Shri, Baby, Master) that the "
+            "completion drops; about 30% with no stated sex and no gendered title, so gender is null; bills with a "
+            "bare 'Date' but no admission/discharge labels, so those dates are null; advance and balance lines that "
+            "are not net_payable. Label language = en or hinglish to match each document.",
 }
 
 
@@ -128,7 +145,7 @@ def main():
     p = sub.add_parser("invent")
     p.add_argument("--rows", type=int, default=50)
     p.add_argument("--estimate", action="store_true", help="quote credits only")
-    p.add_argument("--lang", choices=["en", "hi", "hinglish"], help="generate one language per batch")
+    p.add_argument("--lang", choices=list(LANG_SPECS), help="generate one language per batch")
     p.set_defaults(fn=cmd_invent)
 
     p = sub.add_parser("upload")

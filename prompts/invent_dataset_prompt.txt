@@ -23,6 +23,10 @@ Completion rules:
 - Diagnosis descriptions and procedure names in English.
 - icd10 only when written or unambiguous.
 - Names (patient, hospital), cities and line-item descriptions exactly as written in the document, OCR errors corrected; if a name appears in both Devanagari and Latin script, use the Latin one.
+- patient.name without titles or honorifics (drop Mr., Mrs., Smt., Shri, Dr., Baby, Master, श्री, श्रीमती, कुमारी, सुश्री); keep "Baby of <mother>" for unnamed newborns.
+- patient.gender only if the document states it (Sex/Gender, M/F next to age, पुरुष/महिला) or implies it with a gendered title or relation (Mrs., Smt., श्रीमती, S/o, D/o, W/o, son, daughter); never guess it from the name alone.
+- One diagnosis entry per distinct condition ("Gastroenteritis with dehydration" stays one entry; "Diabetes and dyslipidaemia" is two). Diagnoses written in Hindi are translated to their standard English medical name. A hedged diagnosis ("?", "probable", "suggestive of", "संभावित") is kept with the prefix "Probable".
+- All numbers (age, quantities, amounts) as plain ASCII digits, even if the document uses Devanagari digits (५४ -> 54).
 - procedures: only surgical or interventional procedures (e.g. appendicectomy, cataract surgery with IOL, PTCA, C-section). Tests, monitoring, IV fluids, medication and nursing are NOT procedures.
 - Line-item amounts exactly as written in the document; null if a service has no price. Never compute or estimate an amount.
 - net_payable: the final amount payable. If the document has a total but no discount, net_payable = total_amount. For claim forms and cost estimates, net_payable is null unless a separate net amount is printed.
