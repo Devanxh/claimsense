@@ -77,8 +77,19 @@ def strip_title(name):
     return name or prev
 
 
+DISCOUNT_CUE = re.compile(r"(?i)disc|concession|rebate|less|waiv|छूट|रियायत|डिस्काउंट")
+QTY_CUE = re.compile(r"(?i)qty|quantity|\bnos?\b|units?|\bx\s*\d|\d\s*x\b|days?|tabs?|strips?|मात्रा|संख्या|दिन|नग|गोली")
+
+
 def clean(obj, doc=""):
     """Fix harmless formatting drift in generated labels instead of dropping the row."""
+    # Never invent: a discount of 0 or a quantity of 1 the document doesn't show is null
+    if doc and obj.get("discount") in (0, 0.0, "0") and not DISCOUNT_CUE.search(doc):
+        obj["discount"] = None
+    if doc and not QTY_CUE.search(doc):
+        for i in obj.get("line_items") or []:
+            if isinstance(i, dict) and i.get("quantity") in (1, 1.0, "1"):
+                i["quantity"] = None
     p = obj.get("patient")
     # Convention: names without titles (Smt./Mr./श्रीमती ...); gender only if the document states or implies it
     if isinstance(p, dict) and isinstance(p.get("name"), str):
@@ -191,11 +202,18 @@ def problems(obj, doc):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("inputs", nargs="+")
+    ap.add_argument("--test", help="gold.jsonl: drop rows that mention a test-set patient name")
     ap.add_argument("--out", default=str(ROOT / "data" / "train" / "train.csv"))
     args = ap.parse_args()
 
     system = (ROOT / "prompts" / "system_prompt.txt").read_text(encoding="utf-8")
     kept, dropped = [], {}
+    test_names = []
+    if args.test:
+        for line in open(args.test, encoding="utf-8"):
+            name = ((json.loads(line).get("gold") or {}).get("patient") or {}).get("name")
+            if name:
+                test_names.append(name)
     for path in args.inputs:
         for row in read_rows(path):
             doc = pick(row, "enhanced_prompt", "prompt", "document")
@@ -206,6 +224,8 @@ def main():
                 continue
             obj = clean(obj, doc)
             errs = problems(obj, doc)
+            if not errs and any(n in doc for n in test_names):
+                errs = ["test-set name"]
             if errs:
                 key = " ".join(errs[0].split(" ")[:2])
                 dropped[key] = dropped.get(key, 0) + 1
@@ -217,7 +237,7 @@ def main():
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["prompt", "completion"])
+        w = csv.DictWriter(fh, fieldnames=["prompt", "completion"], lineterminator="\n")  # uniform LF: Adaption rejects mixed endings
         w.writeheader()
         w.writerows(kept)
     print(f"kept {len(kept)} rows -> {args.out}")
