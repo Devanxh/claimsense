@@ -164,7 +164,24 @@ META = re.compile(r"(दस्तावेज़ शुरू|सहयोगि
 HINGLISH_WORDS = re.compile(r"\b(hai|hain|ka|ki|ke|ko|se|mein|nahi|din|dawai|mareez|bukhar|aur|kiya|gaya|diya|karein|lena|liye|bhi|sirf|abhi|dard|ilaj)\b", re.I)
 
 
+NAME_STOP = {"the", "and", "pvt", "ltd", "dr", "smt", "shri", "mrs", "sri"}
+
+
+def name_grounded(val, doc):
+    """A Latin-script name/city must be written in the document (not transliterated from Devanagari or inferred)."""
+    if not isinstance(val, str) or not re.search(r"[A-Za-z]", val) or re.search("[\u0900-\u097f]", val):
+        return True
+    toks = [t for t in re.findall(r"[a-z]+", val.lower()) if len(t) >= 3 and t not in NAME_STOP]
+    d, sq = doc.lower(), squash(doc)
+    return not toks or sum(t in d or t in sq for t in toks) / len(toks) >= 0.5
+
+
 def problems(obj, doc):
+    for k, v in (("patient.name", (obj.get("patient") or {}).get("name")),
+                 ("hospital.name", (obj.get("hospital") or {}).get("name")),
+                 ("hospital.city", (obj.get("hospital") or {}).get("city"))):
+        if not name_grounded(v, doc):
+            return [f"transliterated/inferred {k}"]
     if re.search(r"\((fake|dummy|sample)\)", doc + json.dumps(obj), re.I):
         return ["placeholder/celebrity name"]
     errs = []
