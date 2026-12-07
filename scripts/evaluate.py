@@ -280,19 +280,44 @@ def load_jsonl(path):
         return [json.loads(line) for line in fh if line.strip()]
 
 
+NAME_FIELDS = ("patient.name", "hospital.name", "hospital.city")
+OCR = str.maketrans({"l": "i", "1": "i", "|": "i", "0": "o", "5": "s"})
+
+
+def name_tokens(s):
+    s = str(s).lower().translate(OCR)
+    return [t for t in re.findall(r"[a-z]{3,}|[\u0900-\u097f]{2,}", s) if t not in ("the", "and", "pvt", "ltd")]
+
+
+def written_in(value, doc):
+    """Is a predicted name/city actually written in the document? (OCR-tolerant; catches transliteration/guessing)"""
+    toks = name_tokens(value)
+    if not toks:
+        return True
+    d = str(doc).lower().translate(OCR)
+    dsq = re.sub(r"\s+", "", d)
+    return sum(t in d or t in dsq for t in toks) / len(toks) >= 0.5
+
+
 def evaluate(gold_rows, pred_rows):
     preds = {r["id"]: r.get("output") for r in pred_rows}
     overall = Tally()
     per_field = defaultdict(Tally)
     per_group = defaultdict(Tally)
     valid = sr = st = hal = gn = 0
-    missing = 0
+    missing = names = invented = 0
     for row in gold_rows:
         gold = row["gold"]
         if row["id"] not in preds:
             missing += 1
         pred = parse_output(preds.get(row["id"]))
         valid += pred is not None
+        if pred is not None and row.get("document"):
+            for f in NAME_FIELDS:
+                v = get(pred, f)
+                if not is_null(v):
+                    names += 1
+                    invented += not written_in(v, row["document"])
         fields, a, b, c, d = score_doc(gold, pred)
         sr, st, hal, gn = sr + a, st + b, hal + c, gn + d
         for f, (tp, fp, fn) in fields.items():
@@ -311,6 +336,7 @@ def evaluate(gold_rows, pred_rows):
         "micro_f1": f,
         "scalar_accuracy": sr / st if st else 0,
         "hallucination_rate": hal / gn if gn else 0,
+        "invented_name_rate": invented / names if names else 0,
         "per_field_f1": {k: v.prf()[2] for k, v in sorted(per_field.items())},
         "per_group_f1": {k: v.prf()[2] for k, v in sorted(per_group.items())},
     }
@@ -328,7 +354,7 @@ def main():
 
     names = list(results)
     w = max(24, *(len(n) for n in names))
-    head = ["json_valid", "micro_f1", "micro_precision", "micro_recall", "scalar_accuracy", "hallucination_rate"]
+    head = ["json_valid", "micro_f1", "micro_precision", "micro_recall", "scalar_accuracy", "hallucination_rate", "invented_name_rate"]
     print(f"{'model':<{w}} " + " ".join(f"{h:>18}" for h in head))
     for name in names:
         r = results[name]
