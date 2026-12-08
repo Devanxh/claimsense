@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Builds dist/claimsense-bench/ (+ .zip) to upload as a Kaggle Dataset for the benchmark notebook.
-# Usage: kaggle/make_bundle.sh run1 run2 ...   (folders under models/)
+# Usage: [GOLD=data/test/gold_hard.jsonl] kaggle/make_bundle.sh run1 run2 ...   (folders under models/)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=dist/claimsense-bench
 rm -rf "$OUT" && mkdir -p "$OUT/adapters"
 cp scripts/evaluate.py "$OUT/claimsense_eval.py"
-cp prompts/system_prompt.txt data/test/gold.jsonl "$OUT/"
+cp prompts/system_prompt.txt "$OUT/"
+cp "${GOLD:-data/test/gold.jsonl}" "$OUT/gold.jsonl"   # the notebook always reads gold.jsonl
 for run in "$@"; do
   src=models/$run; dst=$OUT/adapters/$run
   [ -f "$src/adapter_config.json" ] || { echo "missing $src/adapter_config.json" >&2; exit 1; }
@@ -21,7 +22,7 @@ json.dump(c, open(sys.argv[2], "w"), indent=2)
 PY
 done
 cat > "$OUT/dataset-metadata.json" <<'JSON'
-{"title": "ClaimSense benchmark bundle", "id": "devanxhh/claimsense-bench-v5", "licenses": [{"name": "CC-BY-4.0"}]}
+{"title": "ClaimSense benchmark bundle", "id": "devanxhh/claimsense-bench-v6", "licenses": [{"name": "CC-BY-4.0"}]}
 JSON
 (cd dist && rm -f claimsense-bench.zip && zip -qr claimsense-bench.zip claimsense-bench)
 du -sh "$OUT" dist/claimsense-bench.zip
