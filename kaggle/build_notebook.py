@@ -22,6 +22,7 @@ code("""
 
 code("""
 import glob, json, os, re, sys, time
+os.environ.setdefault('PYTORCH_CUDA_ALLOC_CONF', 'expandable_segments:True')
 from pathlib import Path
 import torch
 
@@ -42,7 +43,8 @@ if not cfgs:
     cfgs = glob.glob(str(OUT / 'adapters' / '**' / 'adapter_config.json'), recursive=True)
 ADAPTERS = {Path(c).parent.name: str(Path(c).parent) for c in sorted(cfgs)}
 
-BATCH_SIZE = 6
+BATCH_SIZE = 6            # at most this many docs per batch...
+TOKEN_BUDGET = 16000     # ...and at most this many (prompt + new) tokens per batch, so long documents don't run out of GPU memory
 MAX_NEW_TOKENS = 1536
 if torch.cuda.is_available() and torch.cuda.is_bf16_supported():
     DTYPE = torch.bfloat16
@@ -88,8 +90,17 @@ def build_prompt(doc, system):
 def predict(m, label, system=None):
     system = system or SYSTEM
     rows, t0 = [], time.time()
-    for i in range(0, len(gold), BATCH_SIZE):
-        batch = gold[i:i + BATCH_SIZE]
+    # Length-aware batching: sort by prompt length, fill each batch up to the token budget
+    order = sorted(gold, key=lambda r: len(tok(build_prompt(r['document'], system))['input_ids']))
+    batches, cur = [], []
+    for r in order:
+        n = len(tok(build_prompt(r['document'], system))['input_ids'])
+        if cur and (len(cur) >= BATCH_SIZE or (len(cur) + 1) * (n + MAX_NEW_TOKENS) > TOKEN_BUDGET):
+            batches.append(cur); cur = []
+        cur.append(r)
+    if cur:
+        batches.append(cur)
+    for batch in batches:
         enc = tok([build_prompt(r['document'], system) for r in batch], return_tensors='pt', padding=True).to(m.device)
         out = m.generate(**enc, max_new_tokens=MAX_NEW_TOKENS, do_sample=False, pad_token_id=tok.pad_token_id)
         for r, seq in zip(batch, out[:, enc['input_ids'].shape[1]:]):
