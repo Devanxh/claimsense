@@ -21,7 +21,7 @@ json.dump(c, open(sys.argv[2], "w"), indent=2)
 PY
 done
 cat > "$OUT/dataset-metadata.json" <<'JSON'
-{"title": "ClaimSense benchmark bundle", "id": "devanxhh/claimsense-bench-v4", "licenses": [{"name": "CC-BY-4.0"}]}
+{"title": "ClaimSense benchmark bundle", "id": "devanxhh/claimsense-bench-v5", "licenses": [{"name": "CC-BY-4.0"}]}
 JSON
 (cd dist && rm -f claimsense-bench.zip && zip -qr claimsense-bench.zip claimsense-bench)
 du -sh "$OUT" dist/claimsense-bench.zip
