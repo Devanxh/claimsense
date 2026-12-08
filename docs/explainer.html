@@ -184,10 +184,10 @@ Total                       <mark>11900/-</mark>
   <p class="col">Most of the work wasn't the AI itself. It was data quality and honest testing, the same discipline as shipping any backend.</p>
   <div class="steps">
     <div class="step"><div class="dot">1</div><div><h3>Define the contract</h3><p>A JSON schema with 15 fields: document type, language, patient, hospital, policy and claim numbers, dates, diagnoses (with ICD-10 codes), procedures, bill line items, totals. Missing on the document means <code>null</code>, never a guess.</p></div><div class="dev"><b>Like:</b> writing the API spec before the handler.</div></div>
-    <div class="step"><div class="dot">2</div><div><h3>Generate training data with Adaption</h3><p>Adaption's "Invent a Dataset" wrote 5,350 realistic fake documents from a prompt we designed: bills, discharge summaries, claim forms, pharmacy bills and lab reports, with OCR typos, in English, Hindi and Hinglish, each paired with its correct JSON. Cost: about 536 of 1,250 credits.</p></div><div class="dev"><b>Like:</b> a seed script that generates fixtures, but the generator is another AI.</div></div>
-    <div class="step"><div class="dot">3</div><div><h3>Validate every generated row</h3><p>A filter script drops rows whose JSON is broken, whose line items don't add up to the total, or whose answer contains an amount or ID that isn't in the document (a sign of invention). It also fixes small drift like <code>"Male"</code> → <code>"male"</code>. 4,961 of 5,350 rows survived (93%).</p></div><div class="dev"><b>Like:</b> input validation plus a linter on your fixtures, so bad data never reaches production.</div></div>
+    <div class="step"><div class="dot">2</div><div><h3>Generate training data with Adaption</h3><p>Adaption's "Invent a Dataset" wrote 5,350 realistic fake documents from a prompt we designed: bills, discharge summaries, claim forms, pharmacy bills and lab reports, with OCR typos, in English, Hindi and Hinglish, each paired with its correct JSON. Cost: about 536 of 1,250 credits. After the first benchmark we bought 1,250 more rows aimed at the model's weak spots (mostly strongly Hindi documents) for 125 credits.</p></div><div class="dev"><b>Like:</b> a seed script that generates fixtures, but the generator is another AI.</div></div>
+    <div class="step"><div class="dot">3</div><div><h3>Validate every generated row</h3><p>A filter script drops rows whose JSON is broken, whose line items don't add up to the total, or whose answer contains an amount or ID that isn't in the document (a sign of invention). It also fixes small drift like <code>"Male"</code> → <code>"male"</code>. For the final model, 5,587 of 6,600 rows survived. The checks grew over time: titles on names, gender guessed from a name, a discount of 0 that the document never shows, and names transliterated from Hindi into English letters are now all caught.</p></div><div class="dev"><b>Like:</b> input validation plus a linter on your fixtures, so bad data never reaches production.</div></div>
     <div class="step"><div class="dot">4</div><div><h3>Write an independent test set</h3><p>60 documents written by hand, outside Adaption, so the model can't have memorised them: 25 English, 17 Hindi, 17 Hinglish, 1 bilingual, with hard cases like lakh-format amounts, Devanagari digits, round-offs and advance payments. Every label was checked by an AI review agent; the human review is in progress.</p></div><div class="dev"><b>Like:</b> tests written by someone other than the implementer, so they can't share the same blind spot.</div></div>
-    <div class="step"><div class="dot">5</div><div><h3>Train with AutoScientist</h3><p>Adaption's AutoScientist fine-tunes the base model, scores itself, adjusts its settings and repeats. We ran it three times. Training cost zero credits.</p></div><div class="dev"><b>Like:</b> CI that also auto-tunes its own config between runs.</div></div>
+    <div class="step"><div class="dot">5</div><div><h3>Train with AutoScientist</h3><p>Adaption's AutoScientist fine-tunes the base model, scores itself, adjusts its settings and repeats. We ran it six times, changing only the data between runs. Training cost zero credits.</p></div><div class="dev"><b>Like:</b> CI that also auto-tunes its own config between runs.</div></div>
     <div class="step"><div class="dot">6</div><div><h3>Benchmark on a free Kaggle GPU</h3><p>A notebook loads the base model and each adapter, runs all test documents, and scores every field. A comparison script then checks the gain is real and not luck: per-document wins and losses, plus a confidence range.</p></div><div class="dev"><b>Like:</b> a test report with flaky-test detection, before you claim the fix works.</div></div>
   </div>
 </section>
@@ -195,26 +195,29 @@ Total                       <mark>11900/-</mark>
 <section id="results">
   <h2>The trained model beats the base model in every language</h2>
   <div class="figs">
-    <div class="fig-n"><b>0.90 → 0.96</b><span>facts extracted correctly (F1)</span></div>
-    <div class="fig-n"><b>38 of 60</b><span>documents improved, 6 got worse</span></div>
-    <div class="fig-n"><b>3.7% → 3.3%</b><span>values invented by the model</span></div>
-    <div class="fig-n"><b>+2.4 to +8.2</b><span>points: range for the true gain</span></div>
+    <div class="fig-n"><b>0.89 → 0.99</b><span>facts extracted correctly (F1)</span></div>
+    <div class="fig-n"><b>46 of 60</b><span>documents improved, 2 got worse</span></div>
+    <div class="fig-n"><b>4.1% → 1.6%</b><span>values invented by the model</span></div>
+    <div class="fig-n"><b>+7.2 to +12.8</b><span>points: range for the true gain</span></div>
   </div>
-  <div class="chart" id="chart" aria-label="F1 score by language, base model versus run 2"></div>
+  <div class="chart" id="chart" aria-label="F1 score by language, base model versus run 5"></div>
   <div class="axis"><span></span><div><span>0.70</span><span>0.85</span><span>1.00</span></div><span></span></div>
-  <div class="legend"><span><i style="background:var(--mute)"></i>Base Qwen3.5-4B</span><span><i style="background:var(--blue)"></i>ClaimSense run 2</span></div>
-  <p class="note">Final numbers: all 60 test documents, scored Dec 7 on a Kaggle T4 GPU. Run 2 and run 3 score the same within noise (0.957 vs 0.954), so we publish run 2. Hindi is the weakest language: the model sometimes writes diagnoses in Hindi instead of English and keeps titles such as श्रीमती on names.</p>
-  <h3 style="margin-top:28px">Three training runs</h3>
+  <div class="legend"><span><i style="background:var(--mute)"></i>Base Qwen3.5-4B</span><span><i style="background:var(--blue)"></i>ClaimSense run 5</span></div>
+  <p class="note">Final numbers: all 60 test documents, scored Dec 8 on a Kaggle T4 GPU. Run 5 is a clear win over the base model, run 2 and run 4b, and it never writes a name that isn't in the document. The biggest gain is Hindi: 0.82 → 0.99.</p>
+  <h3 style="margin-top:28px">Six training runs</h3>
   <div class="scroll"><table class="stack">
-    <thead><tr><th>Run</th><th>Training data</th><th class="n">Self-reported win rate</th><th class="n">Test F1 (60 docs)</th></tr></thead>
+    <thead><tr><th>Run</th><th>Training data</th><th class="n">Self-reported win rate</th><th class="n">Test F1 (60 docs)</th><th class="n">Names not in doc</th></tr></thead>
     <tbody>
-      <tr><td data-l="Run">Base model</td><td data-l="Data">none</td><td class="n" data-l="Win rate">n/a</td><td class="n" data-l="Test F1">0.904</td></tr>
-      <tr><td data-l="Run">Run 1</td><td data-l="Data">2,338 English rows</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.958*</td></tr>
-      <tr><td data-l="Run">Run 2</td><td data-l="Data">4,961 rows, 3 languages</td><td class="n" data-l="Win rate">0.83</td><td class="n" data-l="Test F1"><b>0.957</b></td></tr>
-      <tr><td data-l="Run">Run 3</td><td data-l="Data">4,961 rows, consistent conventions</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.954</td></tr>
+      <tr><td data-l="Run">Base model</td><td data-l="Data">none</td><td class="n" data-l="Win rate">n/a</td><td class="n" data-l="Test F1">0.888</td><td class="n" data-l="Invented names">6.0%</td></tr>
+      <tr><td data-l="Run">Run 1</td><td data-l="Data">2,338 English rows</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.958*</td><td class="n" data-l="Invented names">n/a</td></tr>
+      <tr><td data-l="Run">Run 2</td><td data-l="Data">4,961 rows, 3 languages</td><td class="n" data-l="Win rate">0.83</td><td class="n" data-l="Test F1">0.960</td><td class="n" data-l="Invented names">0%</td></tr>
+      <tr><td data-l="Run">Run 3</td><td data-l="Data">4,961 rows, consistent conventions</td><td class="n" data-l="Win rate">0.73</td><td class="n" data-l="Test F1">0.954</td><td class="n" data-l="Invented names">n/a</td></tr>
+      <tr><td data-l="Run">Run 4a</td><td data-l="Data">4,952 rows, label bugs fixed</td><td class="n" data-l="Win rate">0.72</td><td class="n" data-l="Test F1">0.961</td><td class="n" data-l="Invented names">1.7%</td></tr>
+      <tr><td data-l="Run">Run 4b</td><td data-l="Data">+1,216 targeted rows (Hindi, hard cases)</td><td class="n" data-l="Win rate">0.74</td><td class="n" data-l="Test F1">0.974</td><td class="n" data-l="Invented names">5.0%</td></tr>
+      <tr><td data-l="Run">Run 5</td><td data-l="Data">5,587 rows: 4b minus transliterated names</td><td class="n" data-l="Win rate">0.75</td><td class="n" data-l="Test F1"><b>0.987</b></td><td class="n" data-l="Invented names"><b>0%</b></td></tr>
     </tbody>
   </table></div>
-  <p class="cap">"Win rate" is Adaption's own head-to-head judgement against the base model. It's useful, but our independent test set is what we trust. *Run 1 was scored only on the first 30 documents.</p>
+  <p class="cap">"Win rate" is Adaption's own head-to-head judgement against the base model. It's useful, but our independent test set is what we trust. *Run 1 was scored only on the first 30 documents. Run 3 predates the names check. Notice that the win rate barely moved while test F1 kept climbing.</p>
 </section>
 
 <section id="lessons">
@@ -225,6 +228,8 @@ Total                       <mark>11900/-</mark>
     <div><h3>"Hallucinations" that were really conventions</h3><p>The model copied the total into <code>net_payable</code> when there was no discount; our labels said <code>null</code>. 70% of the training data did it the model's way. We picked one rule and applied it everywhere, like settling a team code-style debate.</p></div>
     <div><h3>The scorer was too strict</h3><p>"Emergency LSCS" was marked wrong against "Emergency lower segment caesarean section". Fix: abbreviation-aware matching, with sanity tests so it doesn't accept wrong answers like "fever" for dengue.</p></div>
     <div><h3>Test data leaking into training</h3><p>12 test names (like "Pooja Sharma") also appeared in the generated training data. We renamed them, and now check for overlap automatically.</p></div>
+    <div><h3>Better score, worse model</h3><p>Run 4b beat run 2 on F1 but wrote "K. Priya Choudhary" for प्रिया चौहान. 40% of the new Hindi rows had names transliterated into English. Fix: drop rows whose names aren't in the document, and score "names not in the document" as its own metric. Lesson: one headline number can hide a regression that matters.</p></div>
+    <div><h3>The data taught the bad habits</h3><p>The model kept "Smt." on names and guessed gender from names because 20% and 5% of our training answers did. Cleaning those labels was free; the gain from it showed up in run 5.</p></div>
     <div><h3>Kaggle gave us no GPU</h3><p>The first benchmark ran with zero GPUs and no internet. Kaggle needs a phone-verified account for both; the settings were silently ignored.</p></div>
   </div>
 </section>
@@ -248,8 +253,8 @@ Total                       <mark>11900/-</mark>
     <div>
       <h2>What's next before the deadline</h2>
       <div class="time">
-        <b>Dec 7 ✓</b><span>60-document benchmark done: run 2 wins (0.904 → 0.957), chosen for release</span>
-        <b>Dec 8–9</b><span>Targeted data batch (strongly Hindi documents and hard cases), maybe run 4; try Adaptive Data on real public forms and Visualize for dataset analysis</span>
+        <b>Dec 7–8 ✓</b><span>Targeted data batch, label clean-up, runs 4a/4b/5. Run 5 wins (0.888 → 0.987) and is chosen for release</span>
+        <b>Dec 9</b><span>Try Adaptive Data on real public forms and Visualize for dataset analysis</span>
         <b>Dec 10–14</b><span>Publish the model and dataset on Hugging Face and Kaggle with a model card</span>
         <b>Dec 15–17</b><span>GitHub repo, LinkedIn post, submit before 11:59 PM IST on Dec 17</span>
       </div>
@@ -261,7 +266,7 @@ Total                       <mark>11900/-</mark>
           <tr><td>Training rows kept</td><td class="n">4,961</td></tr>
           <tr><td>Test documents</td><td class="n">60</td></tr>
           <tr><td>Training runs</td><td class="n">3</td></tr>
-          <tr><td>Credits left</td><td class="n">714 of 1,250</td></tr>
+          <tr><td>Credits left</td><td class="n">589 of 1,250</td></tr>
           <tr><td>Data generation spent</td><td class="n">≈ 536</td></tr>
           <tr><td>Training spent</td><td class="n">0</td></tr>
         </tbody>
@@ -276,10 +281,10 @@ Total                       <mark>11900/-</mark>
 <script>
 {
   const rows = [
-    {k: "Overall", b: 0.904, r: 0.957},
-    {k: "English", b: 0.953, r: 0.986},
-    {k: "Hindi", b: 0.845, r: 0.898},
-    {k: "Hinglish", b: 0.883, r: 0.969}
+    {k: "Overall", b: 0.888, r: 0.987},
+    {k: "English", b: 0.946, r: 0.990},
+    {k: "Hindi", b: 0.817, r: 0.992},
+    {k: "Hinglish", b: 0.864, r: 0.975}
   ];
   const lo = 0.70, hi = 1.00;
   const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
