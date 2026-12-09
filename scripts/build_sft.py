@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from evaluate import parse_output, to_number  # noqa: E402
+from normalize_ocr import normalize  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "schema" / "claim_schema.json").read_text(encoding="utf-8"))
@@ -128,7 +129,8 @@ def clean(obj, doc=""):
 
 def doc_numbers(doc):
     """Every number written in the document, commas removed (12,450.00 -> 12450.0)."""
-    text = doc.translate(DEVANAGARI_DIGITS)
+    # also read boxed digits ("1 8 4 5 0 0") the way the OCR pre-processor joins them
+    text = (doc + "\n" + normalize(doc)).translate(DEVANAGARI_DIGITS)
     nums = set()
     for m in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
         try:
