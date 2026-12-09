@@ -295,7 +295,8 @@ def written_in(value, doc):
     if not toks:
         return True
     d = str(doc).lower().translate(OCR)
-    dsq = re.sub(r"[\s|]+", "", d)  # also see through boxed letters, spaced or pipe-separated
+    # also see through boxed letters, spaced or pipe-separated (strip pipes before the OCR map turns them into "i")
+    dsq = re.sub(r"[\s|]+", "", str(doc).lower()).translate(OCR)
     return sum(t in d or t in dsq for t in toks) / len(toks) >= 0.5
 
 
