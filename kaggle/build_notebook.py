@@ -53,7 +53,11 @@ else:
 
 gold = [json.loads(l) for l in open(BUNDLE / 'gold.jsonl', encoding='utf-8')]
 SYSTEM = (BUNDLE / 'system_prompt.txt').read_text(encoding='utf-8')
-print(len(gold), 'test docs | adapters:', list(ADAPTERS), '| dtype:', DTYPE, '| GPUs:', torch.cuda.device_count())
+# Optional OCR pre-processing (scripts/normalize_ocr.py): joins boxed block letters before the model sees the text
+NORMALIZE = (BUNDLE / 'normalize_ocr.py').exists()
+if NORMALIZE:
+    from normalize_ocr import normalize
+print(len(gold), 'test docs | adapters:', list(ADAPTERS), '| dtype:', DTYPE, '| GPUs:', torch.cuda.device_count(), '| normalize:', NORMALIZE)
 """)
 
 md("""
@@ -82,6 +86,8 @@ code("""
 THINK = re.compile(r'<think>.*?</think>', re.S)
 
 def build_prompt(doc, system):
+    if NORMALIZE:
+        doc = normalize(doc)
     # Same text as training: system instructions + document in one user turn
     msgs = [{'role': 'user', 'content': system + '\\n\\nDocument:\\n' + doc}]
     return tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False)
