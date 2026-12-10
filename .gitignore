@@ -7,3 +7,5 @@ __pycache__/
 *.tgz
 dist/
 kaggle/kernel/claimsense_benchmark.ipynb
+release/
+data/train/
