@@ -22,4 +22,4 @@ Rules:
 - patient.gender is lowercase: male, female, other or null.
 - line_items.category is one of: room, consultation, pharmacy, investigation, procedure, consumables, other.
 - document_type is one of: hospital_bill, discharge_summary, claim_form, pharmacy_bill, lab_report, other.
-- language is one of: en, hi, hinglish, mixed.
+- language is one of: en, hi, mr, hinglish, mixed. Devanagari text is hi (Hindi) or mr (Marathi): decide by the words, not the script.

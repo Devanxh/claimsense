@@ -36,6 +36,7 @@
       "enum": [
         "en",
         "hi",
+        "mr",
         "hinglish",
         "mixed"
       ]

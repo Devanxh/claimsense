@@ -54,21 +54,35 @@ def devanagari_share(doc):
     return sum("\u0900" <= c <= "\u097F" for c in letters) / max(1, len(letters))
 
 
+# Marathi and Hindi share the Devanagari script: tell them apart by whole words only one of them uses
+MR_WORDS = set("आहे आहेत आणि नाही मध्ये साठी पासून झाले झाली झाला केली केले केला दवाखाना रुग्णालय रुग्णाचे रुग्णाची रुग्णाचा वय नाव पत्ता एकूण सवलत दिवस औषधे तपासणी मुलगा मुलगी वडील आई पती सौ सौ. यांचे यांची येथे होते होती करण्यात दाखल निदान: शस्त्रक्रिया रक्कम देय बिल क्रमांक".split())
+HI_WORDS = set("है हैं के की का में और नहीं लिए से को था थी नाम उम्र आयु पता कुल मरीज रोगी अस्पताल दवाई दवा जांच जाँच छूट दिन बेटा बेटी पति गया गई किया दिया".split())
+# words shared by both languages (निदान, बिल, क्रमांक, रक्कम...) must not decide: keep only the distinctive ones
+MR_WORDS -= {"निदान:", "बिल", "क्रमांक", "रक्कम", "देय", "शस्त्रक्रिया", "रुग्णालय", "दाखल"}
+TOK = re.compile(r"[ऀ-ॿ]+\.?")
+def marathi_votes(doc):
+    toks = TOK.findall(doc)
+    return sum(t in MR_WORDS or t.endswith("च्या") for t in toks), sum(t in HI_WORDS for t in toks)
+def is_marathi(doc):
+    mr, hi = marathi_votes(doc)
+    return mr >= 2 and mr > hi
+
+
 def language_from_doc(doc, labelled):
     """The generator's hi/mixed labels don't track the text, so derive them from the script mix."""
     share = devanagari_share(doc)
     if share >= 0.5:
-        return "hi"
+        return "mr" if is_marathi(doc) else "hi"
     if share >= 0.1:
         return "mixed"
     return labelled if labelled in ("en", "hinglish") else "en"
 
 
-TITLE = re.compile(r"^(श्रीमती|श्रीमान|श्री|सुश्री|कुमारी|कु\.|डॉ\.?|स्व\.|Smt|Shri|Sri|Mrs|Mr|Ms|Miss|Dr|Kum|Late|Baby(?!\s+of\b)|Master|Sh)\.?\s+", re.I)
+TITLE = re.compile(r"^(श्रीमती|श्रीमान|श्री|सुश्री|कुमारी|सौ\.?|चि\.|कु\.|डॉ\.?|स्व\.|Smt|Shri|Sri|Mrs|Mr|Ms|Miss|Dr|Kum|Late|Baby(?!\s+of\b)|Master|Sh)\.?\s+", re.I)
 GENDER_CUE = re.compile(
     r"(?i)\b(male|female|sex|gender|purush|mahila|ladka|ladki|beta|beti|son|daughter|wife|husband|w/o|s/o|d/o|"
     r"mrs|mr|ms|smt|shri|sri|kum|miss|master|baby|he|she|his|her)\b|\d+\s*(y|yrs?|years?|saal|sal|varsh|वर्ष|साल)?[\s/,|-]+[mf]\b|"
-    r"\b[mf]\s*/\s*\d+|पुरुष|महिला|स्त्री|लिंग|पुत्र|पुत्री|पत्नी|पति|श्रीमती|श्री|कुमारी|सुश्री|बेटा|बेटी")
+    r"\b[mf]\s*/\s*\d+|पुरुष|महिला|स्त्री|लिंग|पुत्र|पुत्री|पत्नी|पति|पती|श्रीमती|श्री|कुमारी|सुश्री|बेटा|बेटी|मुलगा|मुलगी|सौ\.|चि\.")
 
 
 def strip_title(name):
@@ -78,8 +92,8 @@ def strip_title(name):
     return name or prev
 
 
-DISCOUNT_CUE = re.compile(r"(?i)disc|concession|rebate|less|waiv|छूट|रियायत|डिस्काउंट")
-QTY_CUE = re.compile(r"(?i)qty|quantity|\bnos?\b|units?|\bx\s*\d|\d\s*x\b|days?|tabs?|strips?|मात्रा|संख्या|दिन|नग|गोली")
+DISCOUNT_CUE = re.compile(r"(?i)disc|concession|rebate|less|waiv|छूट|रियायत|डिस्काउंट|सवलत|सूट")
+QTY_CUE = re.compile(r"(?i)qty|quantity|\bnos?\b|units?|\bx\s*\d|\d\s*x\b|days?|tabs?|strips?|मात्रा|संख्या|दिन|नग|गोली|दिवस|गोळ्या")
 
 
 def clean(obj, doc=""):

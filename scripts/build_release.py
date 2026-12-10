@@ -75,7 +75,7 @@ def main():
     cfg = json.loads((src / "adapter_config.json").read_text())
     cfg["base_model_name_or_path"] = "Qwen/Qwen3.5-4B"
     (m / "adapter_config.json").write_text(json.dumps(cfg, indent=2))
-    shutil.copy(ROOT / "prompts/system_prompt.txt", m)
+    shutil.copy(src / "system_prompt.txt", m)  # the prompt this adapter was trained with
     shutil.copy(ROOT / "scripts/normalize_ocr.py", m)
     shutil.copy(ROOT / "release_files/example.py", m)
     shutil.copy(ROOT / "docs/MODEL_CARD.md", m / "README.md")
