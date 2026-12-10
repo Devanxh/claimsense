@@ -114,4 +114,4 @@ bootstrap, hallucination and invented-name rates) is in the GitHub repo.
 ## License
 
 CC-BY-4.0. Generated with [Adaption Labs](https://adaptionlabs.ai) for the Adaptive Intelligence Challenge
-(Adaption × HackCulture, Dec 2026). Code: [github.com/GITHUB_USER/claimsense](https://github.com/GITHUB_USER/claimsense).
+(Adaption × HackCulture, Dec 2026). Code: [github.com/Devanxh/claimsense](https://github.com/Devanxh/claimsense).

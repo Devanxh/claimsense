@@ -166,7 +166,7 @@ Conventions:
 | `normalize_ocr.py` | OCR pre-processor for boxed block letters |
 | `example.py` | Loading and inference |
 
-Code, data pipeline and benchmark: [github.com/GITHUB_USER/claimsense](https://github.com/GITHUB_USER/claimsense)
+Code, data pipeline and benchmark: [github.com/Devanxh/claimsense](https://github.com/Devanxh/claimsense)
 
 ## License
 
