@@ -16,7 +16,7 @@ tags:
   - hinglish
   - ocr
 datasets:
-  - HF_DATASET_ID
+  - devanxh/claimsense-health-claims
 ---
 
 # ClaimSense: Indian health-insurance document extractor (Qwen3.5-4B LoRA)
@@ -121,7 +121,7 @@ Conventions:
 
 ## Training
 
-- **Data:** 6,287 rows, published as [HF_DATASET_ID](https://huggingface.co/datasets/HF_DATASET_ID).
+- **Data:** 6,287 rows, published as [devanxh/claimsense-health-claims](https://huggingface.co/datasets/devanxh/claimsense-health-claims).
   - **Adaption Invent a Dataset:** 4,666 documents in English, Hindi and Hinglish.
   - **Adaption, targeted:** 921 strongly Hindi and hard-case documents, generated after the first benchmark.
   - **Template-generated:** 700 forms that fill the real IRDAI Part A, B and C layouts with fictional values,

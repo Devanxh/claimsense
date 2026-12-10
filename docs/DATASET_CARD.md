@@ -34,7 +34,7 @@ configs:
 This dataset pairs **OCR-style text** of Indian medical and health-insurance documents with a **verified JSON
 extraction** of each one. The documents are hospital bills, discharge summaries, pharmacy bills, lab reports,
 IRDAI claim forms and cashless pre-authorisations, in English, Hindi (Devanagari) and Hinglish. It is the data
-behind the [ClaimSense model](https://huggingface.co/HF_MODEL_ID).
+behind the [ClaimSense model](https://huggingface.co/devanxh/ClaimSense-Qwen3.5-4B).
 
 **Every document is fictional.** No real patient, hospital record or claim was used: all people, bills, policy
 and claim numbers and amounts are invented. The generated training documents sometimes use the *names* of real

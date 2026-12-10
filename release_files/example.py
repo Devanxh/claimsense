@@ -16,7 +16,7 @@ from transformers import AutoModelForImageTextToText, AutoTokenizer
 from normalize_ocr import normalize  # joins boxed block letters: "K U L K A R N I" -> "KULKARNI"
 
 BASE = "Qwen/Qwen3.5-4B"
-ADAPTER = "HF_REPO_ID"  # or the local folder containing adapter_model.safetensors
+ADAPTER = "devanxh/ClaimSense-Qwen3.5-4B"  # or the local folder containing adapter_model.safetensors
 HERE = Path(__file__).resolve().parent
 SYSTEM = (HERE / "system_prompt.txt").read_text(encoding="utf-8")
 
