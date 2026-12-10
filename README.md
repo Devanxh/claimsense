@@ -8,6 +8,8 @@ IRDAI claim forms and pre-authorisations, written in **English, Hindi or Hinglis
   Qwen3.5-4B
 - **Data:** [devanxh/claimsense-health-claims](https://huggingface.co/datasets/devanxh/claimsense-health-claims),
   6,287 training rows and 82 hand-written test documents
+- **On Kaggle:** [model](https://www.kaggle.com/models/devanxhh/claimsense) ·
+  [dataset](https://www.kaggle.com/datasets/devanxhh/claimsense-health-claims)
 
 Built for the **Adaptive Intelligence Challenge** (Adaption × HackCulture, Dec 2026). Training used
 [Adaption Labs](https://adaptionlabs.ai): *Invent a Dataset* for data and *AutoScientist* for fine-tuning.
