@@ -150,6 +150,8 @@ Conventions:
 - **Method:** LoRA r=64 (alpha 128, dropout 0.1) on q, k, v, o, gate, up and down projections. 2 epochs,
   learning rate 1.5e-4 with cosine schedule and 10% warmup. Instruction tuning, so loss is on the completion only.
   Settings were chosen by Adaption AutoScientist across 3 rounds.
+- **Data analysis:** we checked the training set's language, document-type, line-item, amount and city
+  distributions with Adaption Visualize. The charts are in the [dataset card](https://huggingface.co/datasets/devanxh/claimsense-health-claims).
 - **Compute:** Adaption AutoScientist for training (0 credits). Kaggle T4 ×2 for evaluation.
   About 670 Adaption credits went on data generation, about 8 of them on Marathi.
 

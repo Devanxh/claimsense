@@ -12,7 +12,8 @@ IRDAI claim forms and pre-authorisations, written in **English, Hindi, Marathi o
   [dataset](https://www.kaggle.com/datasets/devanxhh/claimsense-health-claims)
 
 Built for the **Adaptive Intelligence Challenge** (Adaption × HackCulture, Dec 2026). Training used
-[Adaption Labs](https://adaptionlabs.ai): *Invent a Dataset* and *Localize* for data, *AutoScientist* for fine-tuning.
+[Adaption Labs](https://adaptionlabs.ai): *Invent a Dataset* and *Localize* for data, *AutoScientist* for fine-tuning, *Visualize* for dataset analysis
+([charts](docs/DATASET_CARD.md#dataset-analysis-with-adaption-visualize)).
 
 ## Results
 
@@ -81,7 +82,7 @@ scripts/infer.py                 local inference over a test file
 data/test/                       hand-written test sets (gold, gold_hard, gold_holdout, gold_marathi .jsonl)
 kaggle/                          benchmark notebook and bundling for Kaggle GPUs
 results/                         predictions of every benchmarked run
-docs/                            model card, dataset card, explainer page
+docs/                            model card, dataset card, explainer page, Visualize charts (docs/visualize/)
 ```
 
 ## Use it
