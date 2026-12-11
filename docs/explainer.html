@@ -157,8 +157,8 @@ Total                       <mark>11900/-</mark>
     </div>
     <div>
       <h3>Why this problem</h3>
-      <p>Indian health insurance runs on paper: hospital bills, discharge summaries and claim forms, often scanned, often in Hindi or Hinglish. Someone has to type the numbers into a claims system. General AI models are decent at English but weaker on Hindi, and they sometimes invent a policy number that isn't there.</p>
-      <p>A small model trained for exactly this job can be cheap to run, private (it runs on your own server), and measurably better. The test shows it: <b>+20 points on Hindi</b> documents.</p>
+      <p>Indian health insurance runs on paper: hospital bills, discharge summaries and claim forms, often scanned, often in Hindi, Marathi or Hinglish. Someone has to type the numbers into a claims system. General AI models are decent at English but weaker on Hindi, and they sometimes invent a policy number that isn't there.</p>
+      <p>A small model trained for exactly this job can be cheap to run, private (it runs on your own server), and measurably better. The test shows it: <b>+22 points on Hindi</b> and <b>+34 on Marathi</b> documents.</p>
     </div>
   </div>
 </section>
@@ -170,10 +170,10 @@ Total                       <mark>11900/-</mark>
     <tbody>
       <tr><td data-l="ML term"><b>Base model</b></td><td data-l="Dev idea">A big open-source dependency you didn't write</td><td data-l="Project">Qwen3.5-4B, an open model with 4 billion parameters (about 8 GB)</td></tr>
       <tr><td data-l="ML term"><b>Fine-tuning</b></td><td data-l="Dev idea">Teaching by example instead of writing rules</td><td data-l="Project">Show it ~5,000 bills with the correct JSON; it learns the pattern</td></tr>
-      <tr><td data-l="ML term"><b>LoRA adapter</b></td><td data-l="Dev idea">A patch file applied on top of the dependency</td><td data-l="Project">A 170 MB file of learned changes; the 8 GB base stays untouched</td></tr>
-      <tr><td data-l="ML term"><b>Training data</b></td><td data-l="Dev idea">Fixtures / seed data</td><td data-l="Project">6,287 synthetic documents with their correct JSON</td></tr>
-      <tr><td data-l="ML term"><b>Test set</b></td><td data-l="Dev idea">Integration tests written separately from the code</td><td data-l="Project">82 hand-written documents the model never saw while training</td></tr>
-      <tr><td data-l="ML term"><b>Benchmark</b></td><td data-l="Dev idea">Running the test suite and reading the report</td><td data-l="Project">A Kaggle notebook scores every model on all 82 documents</td></tr>
+      <tr><td data-l="ML term"><b>LoRA adapter</b></td><td data-l="Dev idea">A patch file applied on top of the dependency</td><td data-l="Project">A 340 MB file of learned changes; the 8 GB base stays untouched</td></tr>
+      <tr><td data-l="ML term"><b>Training data</b></td><td data-l="Dev idea">Fixtures / seed data</td><td data-l="Project">6,890 synthetic documents with their correct JSON</td></tr>
+      <tr><td data-l="ML term"><b>Test set</b></td><td data-l="Dev idea">Integration tests written separately from the code</td><td data-l="Project">90 hand-written documents the model never saw while training</td></tr>
+      <tr><td data-l="ML term"><b>Benchmark</b></td><td data-l="Dev idea">Running the test suite and reading the report</td><td data-l="Project">A Kaggle notebook scores every model on all 90 documents</td></tr>
       <tr><td data-l="ML term"><b>Schema</b></td><td data-l="Dev idea">An API contract (OpenAPI / JSON Schema)</td><td data-l="Project"><code>claim_schema.json</code>: 15 fields every answer must have</td></tr>
     </tbody>
   </table></div>
@@ -186,8 +186,8 @@ Total                       <mark>11900/-</mark>
     <div class="step"><div class="dot">1</div><div><h3>Define the contract</h3><p>A JSON schema with 15 fields: document type, language, patient, hospital, policy and claim numbers, dates, diagnoses (with ICD-10 codes), procedures, bill line items, totals. Missing on the document means <code>null</code>, never a guess.</p></div><div class="dev"><b>Like:</b> writing the API spec before the handler.</div></div>
     <div class="step"><div class="dot">2</div><div><h3>Generate training data with Adaption</h3><p>Adaption's "Invent a Dataset" wrote 5,350 realistic fake documents from a prompt we designed: bills, discharge summaries, claim forms, pharmacy bills and lab reports, with OCR typos, in English, Hindi and Hinglish, each paired with its correct JSON. Cost: about 536 of 1,250 credits. After the first benchmark we bought 1,250 more rows aimed at the model's weak spots (mostly strongly Hindi documents) for 125 credits.</p></div><div class="dev"><b>Like:</b> a seed script that generates fixtures, but the generator is another AI.</div></div>
     <div class="step"><div class="dot">3</div><div><h3>Validate every generated row</h3><p>A filter script drops rows whose JSON is broken, whose line items don't add up to the total, or whose answer contains an amount or ID that isn't in the document (a sign of invention). It also fixes small drift like <code>"Male"</code> → <code>"male"</code>. 5,587 of 6,600 generated rows survived. For the final model we added 700 claim forms generated from the real IRDAI templates by our own script: exact labels, zero credits. The checks grew over time: titles on names, gender guessed from a name, a discount of 0 that the document never shows, and names transliterated from Hindi into English letters are now all caught.</p></div><div class="dev"><b>Like:</b> input validation plus a linter on your fixtures, so bad data never reaches production.</div></div>
-    <div class="step"><div class="dot">4</div><div><h3>Write an independent test set</h3><p>60 documents written by hand, outside Adaption, so the model can't have memorised them: 25 English, 17 Hindi, 17 Hinglish, 1 bilingual, with hard cases like lakh-format amounts, Devanagari digits, round-offs and advance payments. Every label was checked by an AI review agent. Later we added 16 harder documents (boxed IRDAI forms, garbled OCR) and 6 in claim layouts that appear nowhere in training, so the final test is 82 documents.</p></div><div class="dev"><b>Like:</b> tests written by someone other than the implementer, so they can't share the same blind spot.</div></div>
-    <div class="step"><div class="dot">5</div><div><h3>Train with AutoScientist</h3><p>Adaption's AutoScientist fine-tunes the base model, scores itself, adjusts its settings and repeats. We ran it seven times, changing only the data between runs. Training cost zero credits.</p></div><div class="dev"><b>Like:</b> CI that also auto-tunes its own config between runs.</div></div>
+    <div class="step"><div class="dot">4</div><div><h3>Write an independent test set</h3><p>60 documents written by hand, outside Adaption, so the model can't have memorised them: 25 English, 17 Hindi, 17 Hinglish, 1 bilingual, with hard cases like lakh-format amounts, Devanagari digits, round-offs and advance payments. Every label was checked by an AI review agent. Later we added 16 harder documents (boxed IRDAI forms, garbled OCR) and 6 in claim layouts that appear nowhere in training, and finally 8 Marathi documents, so the final test is 90 documents.</p></div><div class="dev"><b>Like:</b> tests written by someone other than the implementer, so they can't share the same blind spot.</div></div>
+    <div class="step"><div class="dot">5</div><div><h3>Train with AutoScientist</h3><p>Adaption's AutoScientist fine-tunes the base model, scores itself, adjusts its settings and repeats. We ran it eight times, changing only the data between runs. Training cost zero credits.</p></div><div class="dev"><b>Like:</b> CI that also auto-tunes its own config between runs.</div></div>
     <div class="step"><div class="dot">6</div><div><h3>Benchmark on a free Kaggle GPU</h3><p>A notebook loads the base model and each adapter, runs all test documents, and scores every field. A comparison script then checks the gain is real and not luck: per-document wins and losses, plus a confidence range.</p></div><div class="dev"><b>Like:</b> a test report with flaky-test detection, before you claim the fix works.</div></div>
   </div>
 </section>
@@ -195,16 +195,16 @@ Total                       <mark>11900/-</mark>
 <section id="results">
   <h2>The trained model beats the base model in every language</h2>
   <div class="figs">
-    <div class="fig-n"><b>0.88 → 0.98</b><span>facts extracted correctly (F1)</span></div>
-    <div class="fig-n"><b>63 of 82</b><span>documents improved, 3 got worse</span></div>
-    <div class="fig-n"><b>7.5% → 1.8%</b><span>values invented by the model</span></div>
-    <div class="fig-n"><b>+7.4 to +12.4</b><span>points: range for the true gain</span></div>
+    <div class="fig-n"><b>0.86 → 0.99</b><span>facts extracted correctly (F1)</span></div>
+    <div class="fig-n"><b>74 of 90</b><span>documents improved, 2 got worse</span></div>
+    <div class="fig-n"><b>6.5% → 1.9%</b><span>values invented by the model</span></div>
+    <div class="fig-n"><b>+9.5 to +15.1</b><span>points: range for the true gain</span></div>
   </div>
-  <div class="chart" id="chart" aria-label="F1 score by language, base model versus ClaimSense run 6"></div>
-  <div class="axis"><span></span><div><span>0.70</span><span>0.85</span><span>1.00</span></div><span></span></div>
-  <div class="legend"><span><i style="background:var(--mute)"></i>Base Qwen3.5-4B</span><span><i style="background:var(--blue)"></i>ClaimSense run 6</span></div>
-  <p class="note">Final numbers: all 82 test documents, scored Dec 10 on a Kaggle T4 GPU. By test set: original 60 0.887 → 0.985, hard 16 0.864 → 0.983, unseen layouts 6 0.908 → 0.952. ClaimSense never writes a name that isn't in the document. The biggest gain is Hindi: 0.78 → 0.98.</p>
-  <h3 style="margin-top:28px">Seven training runs</h3>
+  <div class="chart" id="chart" aria-label="F1 score by language, base model versus ClaimSense run 7"></div>
+  <div class="axis"><span></span><div><span>0.60</span><span>0.80</span><span>1.00</span></div><span></span></div>
+  <div class="legend"><span><i style="background:var(--mute)"></i>Base Qwen3.5-4B</span><span><i style="background:var(--blue)"></i>ClaimSense run 7</span></div>
+  <p class="note">Final numbers: all 90 test documents, scored Dec 11 on a Kaggle T4 GPU. By test set: original 60 0.887 → 0.988, hard 16 0.859 → 0.983, unseen layouts 6 0.922 → 0.974, Marathi 8 0.643 → 0.987. ClaimSense never writes a name that isn't in the document; the base model transliterates most Marathi names into English letters.</p>
+  <h3 style="margin-top:28px">Eight training runs</h3>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Run</th><th>Training data</th><th class="n">Self-reported win rate</th><th class="n">Test F1 (60 docs)</th><th class="n">Hard 16 docs</th><th class="n">Names not in doc</th></tr></thead>
     <tbody>
@@ -215,10 +215,11 @@ Total                       <mark>11900/-</mark>
       <tr><td data-l="Run">Run 4a</td><td data-l="Data">4,952 rows, label bugs fixed</td><td class="n" data-l="Win rate">0.72</td><td class="n" data-l="Test F1">0.961</td><td class="n" data-l="Hard 16">n/a</td><td class="n" data-l="Invented names">1.7%</td></tr>
       <tr><td data-l="Run">Run 4b</td><td data-l="Data">+1,216 targeted rows (Hindi, hard cases)</td><td class="n" data-l="Win rate">0.74</td><td class="n" data-l="Test F1">0.974</td><td class="n" data-l="Hard 16">n/a</td><td class="n" data-l="Invented names">5.0%</td></tr>
       <tr><td data-l="Run">Run 5</td><td data-l="Data">5,587 rows: 4b minus transliterated names</td><td class="n" data-l="Win rate">0.75</td><td class="n" data-l="Test F1">0.987</td><td class="n" data-l="Hard 16">0.952</td><td class="n" data-l="Invented names">0%</td></tr>
-      <tr><td data-l="Run"><b>Run 6 (released)</b></td><td data-l="Data">6,287 rows: run 5 + 700 template IRDAI forms</td><td class="n" data-l="Win rate">0.67</td><td class="n" data-l="Test F1"><b>0.985</b></td><td class="n" data-l="Hard 16"><b>0.983</b></td><td class="n" data-l="Invented names"><b>0%</b></td></tr>
+      <tr><td data-l="Run">Run 6</td><td data-l="Data">6,287 rows: run 5 + 700 template IRDAI forms</td><td class="n" data-l="Win rate">0.67</td><td class="n" data-l="Test F1">0.985</td><td class="n" data-l="Hard 16">0.983</td><td class="n" data-l="Invented names">0%</td></tr>
+      <tr><td data-l="Run"><b>Run 7 (released)</b></td><td data-l="Data">6,890 rows: run 6 + 609 Marathi rows from Adaption Localize</td><td class="n" data-l="Win rate">0.67</td><td class="n" data-l="Test F1"><b>0.988</b></td><td class="n" data-l="Hard 16"><b>0.983</b></td><td class="n" data-l="Invented names"><b>0%</b></td></tr>
     </tbody>
   </table></div>
-  <p class="cap">"Win rate" is Adaption's own head-to-head judgement against the base model. It's useful, but our independent test set is what we trust. *Run 1 was scored only on the first 30 documents. Run 3 predates the names check. Hard-set scores use the OCR pre-processor; the base model scores 0.864 there. Notice that the win rate barely moved, and even fell for run 6, while test F1 kept climbing. Run 6 ties run 5 on ordinary documents (the gap is within run-to-run noise) and fixes boxed forms.</p>
+  <p class="cap">"Win rate" is Adaption's own head-to-head judgement against the base model. It's useful, but our independent test set is what we trust. *Run 1 was scored only on the first 30 documents. Run 3 predates the names check. Hard-set scores use the OCR pre-processor; the base model scores 0.864 there. Notice that the win rate barely moved, and even fell for run 6, while test F1 kept climbing. Run 6 ties run 5 on ordinary documents (the gap is within run-to-run noise) and fixes boxed forms. Run 7 adds Marathi: 0.899 → 0.987 on 8 Marathi documents, with no other language getting worse.</p>
 </section>
 
 <section id="lessons">
@@ -257,6 +258,7 @@ Total                       <mark>11900/-</mark>
         <b>Dec 7–8 ✓</b><span>Targeted data batch, label clean-up, runs 4a/4b/5. Run 5 wins on the original 60 documents (0.888 → 0.987)</span>
         <b>Dec 9 ✓</b><span>Harder test set exposes boxed claim forms. OCR pre-processor, 700 template forms, run 6, 6 unseen-layout documents</span>
         <b>Dec 10 ✓</b><span>Run 6 released: <a href="https://huggingface.co/devanxh/ClaimSense-Qwen3.5-4B">Hugging Face model</a>, <a href="https://huggingface.co/datasets/devanxh/claimsense-health-claims">dataset</a>, <a href="https://www.kaggle.com/models/devanxhh/claimsense">Kaggle</a>, <a href="https://github.com/Devanxh/claimsense">GitHub</a></span>
+        <b>Dec 11 ✓</b><span>Marathi added with Adaption Localize (609 rows, about 8 credits). Run 7 wins and replaces run 6 everywhere</span>
         <b>By Dec 17</b><span>LinkedIn post and submission before 11:59 PM IST</span>
       </div>
     </div>
@@ -264,11 +266,11 @@ Total                       <mark>11900/-</mark>
       <h3>Where things stand</h3>
       <div class="scroll"><table>
         <tbody>
-          <tr><td>Training rows (final)</td><td class="n">6,287</td></tr>
-          <tr><td>Test documents</td><td class="n">82</td></tr>
-          <tr><td>Training runs</td><td class="n">7</td></tr>
-          <tr><td>Credits left</td><td class="n">589 of 1,250</td></tr>
-          <tr><td>Data generation spent</td><td class="n">≈ 661</td></tr>
+          <tr><td>Training rows (final)</td><td class="n">6,890</td></tr>
+          <tr><td>Test documents</td><td class="n">90</td></tr>
+          <tr><td>Training runs</td><td class="n">8</td></tr>
+          <tr><td>Credits left</td><td class="n">≈ 580 of 1,250</td></tr>
+          <tr><td>Data generation spent</td><td class="n">≈ 670</td></tr>
           <tr><td>Training spent</td><td class="n">0</td></tr>
         </tbody>
       </table></div>
@@ -277,17 +279,18 @@ Total                       <mark>11900/-</mark>
   </div>
 </section>
 </div>
-<footer><div class="wrap">ClaimSense · Adaptive Intelligence Challenge 2026 · status as of Dec 10, 2026</div></footer>
+<footer><div class="wrap">ClaimSense · Adaptive Intelligence Challenge 2026 · status as of Dec 11, 2026</div></footer>
 
 <script>
 {
   const rows = [
-    {k: "Overall", b: 0.884, r: 0.982},
-    {k: "English", b: 0.944, r: 0.988},
-    {k: "Hindi", b: 0.782, r: 0.984},
-    {k: "Hinglish", b: 0.863, r: 0.969}
+    {k: "Overall", b: 0.864, r: 0.986},
+    {k: "English", b: 0.944, r: 0.989},
+    {k: "Hindi", b: 0.776, r: 0.994},
+    {k: "Hinglish", b: 0.871, r: 0.971},
+    {k: "Marathi", b: 0.643, r: 0.987}
   ];
-  const lo = 0.70, hi = 1.00;
+  const lo = 0.60, hi = 1.00;
   const x = v => ((v - lo) / (hi - lo) * 100).toFixed(2);
   const el = document.getElementById("chart");
   el.innerHTML = rows.map(d => {
